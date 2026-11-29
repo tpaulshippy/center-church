@@ -165,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const span = document.createElement("span");
       span.className = "site-banner-text";
       span.textContent = text;
+      span.title = text;
       bar.appendChild(span);
       if (link) {
         const a = document.createElement("a");
