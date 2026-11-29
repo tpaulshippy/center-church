@@ -170,8 +170,14 @@ h1, h2, h3, .display {
   gap: 0.5rem 0.75rem;
   flex: 1 1 auto; min-width: 0;
   color: inherit; text-decoration: none;
+  /* No double-tap zoom / tap delay on the bar (page pinch-zoom unaffected). */
+  touch-action: manipulation;
 }
-a.site-banner-link:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+/* Hover affordance only where hover exists: on touch devices an undecorated
+   :hover forces a wasted first tap that never navigates. */
+@media (hover: hover) {
+  a.site-banner-link:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+}
 span.site-banner-link { cursor: default; }
 .site-banner-dismiss {
   position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%);
@@ -180,6 +186,7 @@ span.site-banner-link { cursor: default; }
   width: 1.5rem; height: 1.5rem; border: 0; border-radius: 8px;
   background: none; color: inherit; opacity: 0.75;
   font-size: 1rem; line-height: 1; cursor: pointer;
+  touch-action: manipulation;
 }
 .site-banner-dismiss:hover { opacity: 1; background: rgba(255, 255, 255, 0.18); }
 .site-banner-dismiss:focus-visible,

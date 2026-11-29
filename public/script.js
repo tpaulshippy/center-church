@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
       bar.textContent = "";
       const clickable = link ? document.createElement("a") : document.createElement("span");
       clickable.className = "site-banner-link";
-      if (link) clickable.href = link;
+      if (link) clickable.setAttribute("href", link);
       if (typeof banner.image === "string" && banner.image.trim()) {
         const img = document.createElement("img");
         img.className = "site-banner-img";
