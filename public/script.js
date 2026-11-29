@@ -154,26 +154,23 @@ document.addEventListener("DOMContentLoaded", () => {
       bar.className = "site-banner";
       bar.setAttribute("role", "region");
       bar.setAttribute("aria-label", "Announcement");
+      const clickable = link ? document.createElement("a") : document.createElement("span");
+      clickable.className = "site-banner-link";
+      if (link) clickable.href = link;
       if (typeof banner.image === "string" && banner.image.trim()) {
         const img = document.createElement("img");
         img.className = "site-banner-img";
         img.src = banner.image.trim();
         img.alt = "";
         img.loading = "lazy";
-        bar.appendChild(img);
+        clickable.appendChild(img);
       }
       const span = document.createElement("span");
       span.className = "site-banner-text";
       span.textContent = text;
       span.title = text;
-      bar.appendChild(span);
-      if (link) {
-        const a = document.createElement("a");
-        a.className = "site-banner-link";
-        a.href = link;
-        a.textContent = "Learn more \u2192";
-        bar.appendChild(a);
-      }
+      clickable.appendChild(span);
+      bar.appendChild(clickable);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "site-banner-dismiss";
