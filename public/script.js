@@ -116,3 +116,75 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   }
 });
+
+// Site-wide announcement banner (dismissible, pinned above the sticky header).
+// GET /api/banner -> { banner: { text, link, image } | null }. On null,
+// non-200, or network failure render nothing (no layout shift, no logging).
+document.addEventListener("DOMContentLoaded", () => {
+  const storageKey = (text, link) => {
+    let h = 0;
+    const s = `${text || ""}|${link || ""}`;
+    for (let i = 0; i < s.length; i++) {
+      h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    }
+    return `cc-banner-dismissed:${(h >>> 0).toString(36)}`;
+  };
+  const dismissed = (key) => {
+    try { return window.sessionStorage.getItem(key) === "1"; } catch (e) { return false; }
+  };
+  const remember = (key) => {
+    try { window.sessionStorage.setItem(key, "1"); } catch (e) { /* private mode */ }
+  };
+  const load = async () => {
+    try {
+      const res = await fetch("/api/banner", { headers: { Accept: "application/json" } });
+      if (!res.ok) return;
+      const data = await res.json().catch(() => null);
+      const banner = data && data.banner;
+      if (!banner || !banner.text) return;
+      if (document.querySelector(".site-banner")) return;
+      const text = String(banner.text).trim();
+      if (!text) return;
+      const link = typeof banner.link === "string" && banner.link.trim()
+        ? banner.link.trim()
+        : "";
+      const key = storageKey(text, link);
+      if (dismissed(key)) return;
+      const bar = document.createElement("div");
+      bar.className = "site-banner";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Announcement");
+      if (typeof banner.image === "string" && banner.image.trim()) {
+        const img = document.createElement("img");
+        img.className = "site-banner-img";
+        img.src = banner.image.trim();
+        img.alt = "";
+        img.loading = "lazy";
+        bar.appendChild(img);
+      }
+      const span = document.createElement("span");
+      span.className = "site-banner-text";
+      span.textContent = text;
+      bar.appendChild(span);
+      if (link) {
+        const a = document.createElement("a");
+        a.className = "site-banner-link";
+        a.href = link;
+        a.textContent = "Learn more \u2192";
+        bar.appendChild(a);
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "site-banner-dismiss";
+      btn.setAttribute("aria-label", "Dismiss announcement");
+      btn.textContent = "\u00D7";
+      btn.addEventListener("click", () => {
+        remember(key);
+        bar.remove();
+      });
+      bar.appendChild(btn);
+      document.body.prepend(bar);
+    } catch (e) { /* render nothing on failure */ }
+  };
+  load();
+});

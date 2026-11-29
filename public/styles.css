@@ -129,6 +129,54 @@ h1, h2, h3, .display {
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
 .center .btn-row { justify-content: center; }
 
+/* ---------- site announcement banner ---------- */
+/* Dismissible bar fetched from /api/banner (see script.js). Sticky above the
+   smart .site-header (z-index 50): the header hides via transform only, so
+   the banner stays pinned while the header slides away. Warm ink/clay theme
+   uses literal ink/cream so it reads the same in light + dark. */
+.site-banner {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.6rem 0.9rem;
+  width: 100%;
+  padding: 0.6rem 3rem 0.6rem 1rem;
+  background: var(--ink); color: var(--cream);
+  border-bottom: 1px solid rgba(250, 246, 239, 0.18);
+  font-size: 0.9rem; line-height: 1.45; text-align: center;
+  animation: site-banner-fade 0.25s ease;
+}
+.site-banner-text { max-width: 62ch; }
+.site-banner-img {
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  object-fit: cover; flex: none;
+}
+.site-banner-link {
+  flex: none; font-weight: 800; white-space: nowrap;
+  color: #e8a76f; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+}
+.site-banner-link:hover { color: #fff; }
+.site-banner-dismiss {
+  position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center;
+  width: 2rem; height: 2rem; border: 0; border-radius: 8px;
+  background: none; color: inherit; opacity: 0.75;
+  font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.site-banner-dismiss:hover { opacity: 1; background: rgba(255, 255, 255, 0.12); }
+.site-banner-dismiss:focus-visible,
+.site-banner-link:focus-visible {
+  outline: 2px solid #e8a76f; outline-offset: 2px;
+}
+@keyframes site-banner-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-banner { animation: none; }
+}
+@media (max-width: 600px) {
+  .site-banner { font-size: 0.84rem; gap: 0.5rem 0.7rem; }
+  .site-banner-link { white-space: normal; }
+}
+
 /* ---------- header ---------- */
 /* Smart sticky header (all breakpoints): hides on scroll down, reveals on
    scroll up (.is-hidden toggled in script.js). Transform-only, so hiding
