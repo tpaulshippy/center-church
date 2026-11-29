@@ -126,4 +126,55 @@ describe("banner", () => {
     const body = await res.json();
     assert.ok(body.banner, JSON.stringify(body));
   });
+
+  it("prefers church_center_url when link is a relative path", async () => {
+    pages.set(PCO_BASE, {
+      data: [
+        announcement("40977", {
+          title: "Men's Conference",
+          summary: "All men invited",
+          link: "/registrations/events/3960662",
+          link_type: "registration",
+          church_center_url: "https://centerchurchgilbert.churchcenter.com/registrations/events/3960662",
+          status: "featured",
+          featured: true,
+        }),
+      ],
+    });
+    const res = await handleBanner(new Request("https://centergilbert.com/api/banner"), ENV, {});
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(
+      body.banner.link,
+      "https://centerchurchgilbert.churchcenter.com/registrations/events/3960662",
+      JSON.stringify(body)
+    );
+  });
+
+  it("maps PCO File image objects via attributes.variants", async () => {
+    pages.set(PCO_BASE, {
+      data: [
+        announcement("40977", {
+          title: "Men's Conference",
+          status: "featured",
+          featured: true,
+          image: {
+            type: "File",
+            id: 35300073,
+            attributes: {
+              variants: { original: "https://images.planningcenterusercontent.com/v1/transform/x.jpg" },
+            },
+          },
+        }),
+      ],
+    });
+    const res = await handleBanner(new Request("https://centergilbert.com/api/banner"), ENV, {});
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(
+      body.banner.image,
+      "https://images.planningcenterusercontent.com/v1/transform/x.jpg",
+      JSON.stringify(body)
+    );
+  });
 });

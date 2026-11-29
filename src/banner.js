@@ -14,9 +14,11 @@ function isHttpUrl(s) {
 
 function findLink(attrs) {
   // Only known link keys: never fall back to a blind scan of every
-  // attribute, which would mistake an image-only announcement's image
-  // URL for a link.
-  const preferred = ["link", "url", "button_url", "cta_url", "action_url"];
+  // attribute, which mistook an image-only announcement's image
+  // URL for a link. PCO's `link` field is often a RELATIVE path
+  // (e.g. "/registrations/events/123"), so the canonical absolute
+  // public URL is `church_center_url` — check it first.
+  const preferred = ["church_center_url", "link", "url", "button_url", "cta_url", "action_url"];
   for (const k of preferred) {
     if (isHttpUrl(attrs[k])) return attrs[k].trim();
   }
@@ -24,16 +26,24 @@ function findLink(attrs) {
 }
 
 function findImage(attrs) {
-  // PCO documents `image` as a hash/object, so accept a direct http
-  // string OR an object holding one under a known URL key (one level).
+  // PCO's `image` is a File object ({ attributes: { variants: { original:
+  // "https://..." } } }), not a bare string — so traverse into it.
+  // Still returns "" when nothing usable is found.
   const keys = ["image", "image_url", "thumbnail", "thumbnail_url", "cover", "cover_url", "artwork", "artwork_url"];
   const nested = ["url", "original", "original_url", "large", "large_url", "medium", "medium_url", "src", "file_url"];
   for (const k of keys) {
     const v = attrs[k];
     if (isHttpUrl(v)) return v.trim();
     if (v && typeof v === "object") {
+      const inner = (v.attributes && typeof v.attributes === "object") ? v.attributes : v;
+      const variants = (inner.variants && typeof inner.variants === "object") ? inner.variants : null;
+      if (variants) {
+        for (const uv of Object.values(variants)) {
+          if (isHttpUrl(uv)) return uv.trim();
+        }
+      }
       for (const nk of nested) {
-        if (isHttpUrl(v[nk])) return v[nk].trim();
+        if (isHttpUrl(inner[nk])) return inner[nk].trim();
       }
     }
   }
