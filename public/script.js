@@ -117,24 +117,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// Site-wide announcement banner (dismissible, pinned above the sticky header).
+// Site-wide announcement banner (dismissible for the current page view).
 // GET /api/banner -> { banner: { text, link, image } | null }. On null,
 // non-200, or network failure render nothing (no layout shift, no logging).
+// Dismissal is in-memory only: any reload or navigation fetches fresh and
+// shows the banner again.
 document.addEventListener("DOMContentLoaded", () => {
-  const storageKey = (text, link) => {
-    let h = 0;
-    const s = `${text || ""}|${link || ""}`;
-    for (let i = 0; i < s.length; i++) {
-      h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-    }
-    return `cc-banner-dismissed:${(h >>> 0).toString(36)}`;
-  };
-  const dismissed = (key) => {
-    try { return window.sessionStorage.getItem(key) === "1"; } catch (e) { return false; }
-  };
-  const remember = (key) => {
-    try { window.sessionStorage.setItem(key, "1"); } catch (e) { /* private mode */ }
-  };
   const load = async () => {
     try {
       const res = await fetch("/api/banner", { headers: { Accept: "application/json" } });
@@ -148,8 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const link = typeof banner.link === "string" && banner.link.trim()
         ? banner.link.trim()
         : "";
-      const key = storageKey(text, link);
-      if (dismissed(key)) return;
       const bar = document.createElement("div");
       bar.className = "site-banner";
       bar.setAttribute("role", "region");
@@ -177,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-label", "Dismiss announcement");
       btn.textContent = "\u00D7";
       btn.addEventListener("click", () => {
-        remember(key);
         bar.remove();
       });
       bar.appendChild(btn);
