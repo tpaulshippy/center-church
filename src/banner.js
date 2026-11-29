@@ -1,0 +1,149 @@
+import { feedError } from "./feed.js";
+import { cleanText } from "./text.js";
+
+export const BANNER_API_TTL = 120;
+
+const PCO_ORIGIN = "https://api.planningcenteronline.com";
+const ANNOUNCEMENTS_URL =
+  PCO_ORIGIN + "/publishing/v2/announcements?filter=active&order=position&per_page=20";
+
+function isHttpUrl(s) {
+  return typeof s === "string" && /^https?:\/\//i.test(s.trim());
+}
+
+function findLink(attrs) {
+  const preferred = ["link", "url", "button_url", "cta_url", "action_url"];
+  for (const k of preferred) {
+    if (isHttpUrl(attrs[k])) return attrs[k].trim();
+  }
+  for (const v of Object.values(attrs)) {
+    if (isHttpUrl(v)) return v.trim();
+    if (v && typeof v === "object") {
+      for (const nested of Object.values(v)) {
+        if (isHttpUrl(nested)) return String(nested).trim();
+      }
+    }
+  }
+  return "";
+}
+
+function findImage(attrs) {
+  const keys = ["image_url", "image", "thumbnail_url", "thumbnail", "cover_url", "artwork_url"];
+  for (const k of keys) {
+    if (isHttpUrl(attrs[k])) return attrs[k].trim();
+  }
+  return "";
+}
+
+function isActiveItem(item, now) {
+  const attrs = (item && item.attributes) || {};
+  const status = attrs.status;
+  if (typeof status === "string" && status.trim() !== "") {
+    const s = status.trim().toLowerCase();
+    if (/(^|[^a-z])(active|published|live|visible)([^a-z]|$)/.test(s)) {
+      // fall through to date checks
+    } else if (/(draft|archiv|inactive|hidden|expired|disabled)/.test(s)) {
+      return false;
+    } else {
+      // Unknown status string: only treat as active if featured.
+      if (attrs.featured !== true) return false;
+    }
+  }
+  const showAt = attrs.show_at || attrs.showAt || attrs.starts_at;
+  const hideAt = attrs.hide_at || attrs.hideAt || attrs.expires_at || attrs.ends_at;
+  if (showAt) {
+    const t = Date.parse(showAt);
+    if (!Number.isNaN(t) && t > now) return false;
+  }
+  if (hideAt) {
+    const t = Date.parse(hideAt);
+    if (!Number.isNaN(t) && t < now) return false;
+  }
+  return true;
+}
+
+function mapBanner(item) {
+  const attrs = (item && item.attributes) || {};
+  const title = cleanText(attrs.title || attrs.name || "");
+  const summary = cleanText(attrs.summary || attrs.description || "");
+  let text = title;
+  if (title && summary) text = title + " — " + summary;
+  else if (!title && summary) text = summary;
+  text = text.slice(0, 200).trim();
+  const link = findLink(attrs);
+  const image = findImage(attrs);
+  if (!text && !link && !image) return null;
+  return { text, link, image };
+}
+
+export async function handleBanner(request, env, ctx) {
+  try {
+    const id = env.PLANNING_CENTER_CLIENT_ID;
+    const secret = env.PLANNING_CENTER_SECRET;
+    if (!id || !secret) throw new Error("banner credentials not configured");
+    const cache = caches.default;
+    const key = new Request(new URL("/api/banner-feed", request.url).toString(), request);
+    const cached = await cache.match(key);
+    let updated;
+    let banner;
+    let hasCache = false;
+    if (cached) {
+      const data = await cached.json();
+      if (data && (data.banner === null || (data.banner && typeof data.banner === "object"))) {
+        updated = data.updated;
+        banner = data.banner;
+        hasCache = true;
+      }
+    }
+    if (!hasCache) {
+      const headers = {
+        "Authorization": "Basic " + btoa(id + ":" + secret),
+        "Accept": "application/json",
+        "User-Agent": "CenterChurchSite/1.0 (+https://centergilbert.com)",
+      };
+      let currentUrl = ANNOUNCEMENTS_URL;
+      const allData = [];
+      for (let page = 0; page < 10; page++) {
+        const apiRes = await fetch(currentUrl, { headers });
+        if (!apiRes.ok) throw new Error("banner status " + apiRes.status);
+        const payload = await apiRes.json();
+        for (const item of (payload && payload.data) || []) allData.push(item);
+        const next = payload && payload.links && payload.links.next;
+        if (!next) break;
+        // Never send our Basic credential to another host: only follow
+        // same-origin pagination links.
+        const resolved = new URL(next, currentUrl);
+        if (resolved.origin !== PCO_ORIGIN) break;
+        currentUrl = resolved.toString();
+      }
+      const now = Date.now();
+      const active = allData.filter((item) => {
+        const attrs = (item && item.attributes) || {};
+        if (attrs.featured === true) return true;
+        return isActiveItem(item, now);
+      });
+      let picked = active.find((item) => item && item.attributes && item.attributes.featured === true);
+      if (!picked) picked = active[0] || null;
+      banner = picked ? mapBanner(picked) : null;
+      updated = new Date().toISOString();
+      const toCache = { updated, banner };
+      const cacheRes = new Response(JSON.stringify(toCache), {
+        headers: {
+          "content-type": "application/json;charset=UTF-8",
+          "cache-control": "public, max-age=60, s-maxage=" + BANNER_API_TTL,
+        },
+      });
+      const put = cache.put(key, cacheRes.clone());
+      if (ctx && ctx.waitUntil) ctx.waitUntil(put);
+      else await put;
+    }
+    return new Response(JSON.stringify({ banner, updated }), {
+      headers: {
+        "content-type": "application/json;charset=UTF-8",
+        "cache-control": "public, max-age=60, s-maxage=" + BANNER_API_TTL,
+      },
+    });
+  } catch (err) {
+    return feedError(err, "Banner");
+  }
+}
