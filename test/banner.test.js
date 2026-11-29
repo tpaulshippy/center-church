@@ -104,4 +104,26 @@ describe("banner", () => {
     const body = await res.json();
     assert.ok(body.error.includes("Banner"), JSON.stringify(body));
   });
+
+  it("PCO 500 responds 502 with error body and no banner", async () => {
+    globalThis.fetch = async () => new Response("boom", { status: 500 });
+    const res = await handleBanner(new Request("https://centergilbert.com/api/banner"), ENV, {});
+    assert.equal(res.status, 502);
+    assert.ok(res.headers.get("cache-control").includes("s-maxage=30"));
+    const body = await res.json();
+    assert.ok(body.error.includes("Banner"), JSON.stringify(body));
+    assert.ok(!body.banner, JSON.stringify(body));
+  });
+
+  it("ignores cross-origin links.next so credentials never leave PCO", async () => {
+    pages.set(PCO_BASE, {
+      data: [announcement("1", { title: "Hello", status: "active" })],
+      links: { next: "https://evil.example.com/pco?page=2" },
+    });
+    const res = await handleBanner(new Request("https://centergilbert.com/api/banner"), ENV, {});
+    assert.equal(res.status, 200);
+    assert.equal(fetchCount, 1);
+    const body = await res.json();
+    assert.ok(body.banner, JSON.stringify(body));
+  });
 });

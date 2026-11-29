@@ -122,24 +122,55 @@ document.addEventListener("DOMContentLoaded", () => {
 // non-200, or network failure render nothing (no layout shift, no logging).
 // Dismissal is in-memory only: any reload or navigation fetches fresh and
 // shows the banner again.
+// Synchronous skeleton (runs at script eval, not DOMContentLoaded): script.js
+// loads at end of body, so document.body already exists. The hidden
+// placeholder reserves the banner's space pre-paint; on fetch resolve it is
+// hydrated in place, and on null/error it is removed entirely.
+// Offset the sticky header below the sticky banner: header CSS uses
+// `top: var(--banner-h, 0px)`. Synced while a live banner exists, reset to
+// 0px when dismissed or when no banner renders.
+if (typeof document !== "undefined" && document.body && !document.querySelector(".site-banner")) {
+  const skeleton = document.createElement("div");
+  skeleton.className = "site-banner is-loading";
+  skeleton.setAttribute("aria-hidden", "true");
+  document.body.prepend(skeleton);
+}
+const syncBannerHeight = () => {
+  const bar = document.querySelector(".site-banner:not(.is-loading)");
+  document.documentElement.style.setProperty("--banner-h", bar ? bar.offsetHeight + "px" : "0px");
+};
+window.addEventListener("resize", () => {
+  if (document.querySelector(".site-banner:not(.is-loading)")) syncBannerHeight();
+});
 document.addEventListener("DOMContentLoaded", () => {
   const load = async () => {
+    const dropSkeleton = () => {
+      document.querySelector(".site-banner.is-loading")?.remove();
+      document.documentElement.style.setProperty("--banner-h", "0px");
+    };
     try {
       const res = await fetch("/api/banner", { headers: { Accept: "application/json" } });
-      if (!res.ok) return;
+      if (!res.ok) { dropSkeleton(); return; }
       const data = await res.json().catch(() => null);
       const banner = data && data.banner;
-      if (!banner || !banner.text) return;
-      if (document.querySelector(".site-banner")) return;
+      if (!banner || !banner.text) { dropSkeleton(); return; }
+      if (document.querySelector(".site-banner:not(.is-loading)")) return;
       const text = String(banner.text).trim();
-      if (!text) return;
+      if (!text) { dropSkeleton(); return; }
       const link = typeof banner.link === "string" && banner.link.trim()
         ? banner.link.trim()
         : "";
-      const bar = document.createElement("div");
+      let bar = document.querySelector(".site-banner.is-loading");
+      let isNew = false;
+      if (!bar) {
+        bar = document.createElement("div");
+        isNew = true;
+      }
       bar.className = "site-banner";
       bar.setAttribute("role", "region");
       bar.setAttribute("aria-label", "Announcement");
+      bar.removeAttribute("aria-hidden");
+      bar.textContent = "";
       const clickable = link ? document.createElement("a") : document.createElement("span");
       clickable.className = "site-banner-link";
       if (link) clickable.href = link;
@@ -164,10 +195,12 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.textContent = "\u00D7";
       btn.addEventListener("click", () => {
         bar.remove();
+        document.documentElement.style.setProperty("--banner-h", "0px");
       });
       bar.appendChild(btn);
-      document.body.prepend(bar);
-    } catch (e) { /* render nothing on failure */ }
+      if (isNew) document.body.prepend(bar);
+      syncBannerHeight();
+    } catch (e) { dropSkeleton(); }
   };
   load();
 });

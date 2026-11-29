@@ -147,6 +147,11 @@ h1, h2, h3, .display {
   font-size: 0.8rem; line-height: 1.35; text-align: center;
   animation: site-banner-fade 0.25s ease;
 }
+/* Pre-paint skeleton (see script.js): reserves the bar's space so hydrating
+   after the async fetch shifts nothing. Hidden but laid out; min-height
+   matches the real bar (desktop: 0.35rem*2 padding + 0.8rem*1.35 line + 1px
+   border ≈ 30px; mobile ≈ 27px). */
+.site-banner.is-loading { visibility: hidden; min-height: 30px; }
 .site-banner-text {
   min-width: 0;
   max-width: 62ch;
@@ -187,6 +192,7 @@ span.site-banner-link { cursor: default; }
 }
 @media (max-width: 600px) {
   .site-banner { font-size: 0.78rem; gap: 0.4rem 0.6rem; padding: 0.3rem 2.5rem 0.3rem 0.75rem; }
+  .site-banner.is-loading { min-height: 27px; }
   .site-banner-link { gap: 0.4rem 0.6rem; }
 }
 
@@ -196,7 +202,7 @@ span.site-banner-link { cursor: default; }
    never shifts page layout. Pinned visible while the mobile menu or a
    desktop dropdown is open, or while keyboard focus is inside the header. */
 .site-header {
-  position: sticky; top: 0; z-index: 50;
+  position: sticky; top: var(--banner-h, 0px); z-index: 50;
   background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);

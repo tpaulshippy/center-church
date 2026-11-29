@@ -2,6 +2,7 @@ import { feedError } from "./feed.js";
 import { cleanText } from "./text.js";
 
 export const BANNER_API_TTL = 120;
+export const BANNER_ERROR_TTL = 30;
 
 const PCO_ORIGIN = "https://api.planningcenteronline.com";
 const ANNOUNCEMENTS_URL =
@@ -12,25 +13,29 @@ function isHttpUrl(s) {
 }
 
 function findLink(attrs) {
+  // Only known link keys: never fall back to a blind scan of every
+  // attribute, which would mistake an image-only announcement's image
+  // URL for a link.
   const preferred = ["link", "url", "button_url", "cta_url", "action_url"];
   for (const k of preferred) {
     if (isHttpUrl(attrs[k])) return attrs[k].trim();
-  }
-  for (const v of Object.values(attrs)) {
-    if (isHttpUrl(v)) return v.trim();
-    if (v && typeof v === "object") {
-      for (const nested of Object.values(v)) {
-        if (isHttpUrl(nested)) return String(nested).trim();
-      }
-    }
   }
   return "";
 }
 
 function findImage(attrs) {
-  const keys = ["image_url", "image", "thumbnail_url", "thumbnail", "cover_url", "artwork_url"];
+  // PCO documents `image` as a hash/object, so accept a direct http
+  // string OR an object holding one under a known URL key (one level).
+  const keys = ["image", "image_url", "thumbnail", "thumbnail_url", "cover", "cover_url", "artwork", "artwork_url"];
+  const nested = ["url", "original", "original_url", "large", "large_url", "medium", "medium_url", "src", "file_url"];
   for (const k of keys) {
-    if (isHttpUrl(attrs[k])) return attrs[k].trim();
+    const v = attrs[k];
+    if (isHttpUrl(v)) return v.trim();
+    if (v && typeof v === "object") {
+      for (const nk of nested) {
+        if (isHttpUrl(v[nk])) return v[nk].trim();
+      }
+    }
   }
   return "";
 }
@@ -69,7 +74,12 @@ function mapBanner(item) {
   let text = title;
   if (title && summary) text = title + " — " + summary;
   else if (!title && summary) text = summary;
-  text = text.slice(0, 200).trim();
+  text = text.trim();
+  if (text.length > 200) {
+    const head = text.slice(0, 199);
+    const space = head.lastIndexOf(" ");
+    text = (space > 0 ? head.slice(0, space) : head).trimEnd() + "…";
+  }
   const link = findLink(attrs);
   const image = findImage(attrs);
   if (!text && !link && !image) return null;
@@ -87,9 +97,15 @@ export async function handleBanner(request, env, ctx) {
     let updated;
     let banner;
     let hasCache = false;
+    let cachedError = false;
     if (cached) {
       const data = await cached.json();
-      if (data && (data.banner === null || (data.banner && typeof data.banner === "object"))) {
+      if (data && data.error === true && data.banner === null) {
+        updated = data.updated;
+        banner = null;
+        hasCache = true;
+        cachedError = true;
+      } else if (data && (data.banner === null || (data.banner && typeof data.banner === "object"))) {
         updated = data.updated;
         banner = data.banner;
         hasCache = true;
@@ -103,18 +119,38 @@ export async function handleBanner(request, env, ctx) {
       };
       let currentUrl = ANNOUNCEMENTS_URL;
       const allData = [];
-      for (let page = 0; page < 10; page++) {
-        const apiRes = await fetch(currentUrl, { headers });
-        if (!apiRes.ok) throw new Error("banner status " + apiRes.status);
-        const payload = await apiRes.json();
-        for (const item of (payload && payload.data) || []) allData.push(item);
-        const next = payload && payload.links && payload.links.next;
-        if (!next) break;
-        // Never send our Basic credential to another host: only follow
-        // same-origin pagination links.
-        const resolved = new URL(next, currentUrl);
-        if (resolved.origin !== PCO_ORIGIN) break;
-        currentUrl = resolved.toString();
+      try {
+        for (let page = 0; page < 10; page++) {
+          const apiRes = await fetch(currentUrl, { headers });
+          if (!apiRes.ok) throw new Error("banner status " + apiRes.status);
+          const payload = await apiRes.json();
+          for (const item of (payload && payload.data) || []) allData.push(item);
+          const next = payload && payload.links && payload.links.next;
+          if (!next) break;
+          // Never send our Basic credential to another host: only follow
+          // same-origin pagination links.
+          const resolved = new URL(next, currentUrl);
+          if (resolved.origin !== PCO_ORIGIN) break;
+          currentUrl = resolved.toString();
+        }
+      } catch (err) {
+        // Cache failures briefly so an outage doesn't fan out upstream
+        // per page view. Missing-credential config errors stay uncached
+        // (thrown above, before the cache) so a fresh deploy picks up
+        // newly-set secrets immediately.
+        const failedAt = new Date().toISOString();
+        const failRes = new Response(JSON.stringify({ banner: null, error: true, updated: failedAt }), {
+          headers: {
+            "content-type": "application/json;charset=UTF-8",
+            "cache-control": "public, max-age=0, s-maxage=" + BANNER_ERROR_TTL,
+          },
+        });
+        const failPut = cache.put(key, failRes.clone());
+        if (ctx && ctx.waitUntil) ctx.waitUntil(failPut);
+        else await failPut;
+        const errRes = feedError(err, "Banner");
+        errRes.headers.set("cache-control", "public, max-age=0, s-maxage=" + BANNER_ERROR_TTL);
+        return errRes;
       }
       const now = Date.now();
       const active = allData.filter((item) => {
@@ -136,6 +172,11 @@ export async function handleBanner(request, env, ctx) {
       const put = cache.put(key, cacheRes.clone());
       if (ctx && ctx.waitUntil) ctx.waitUntil(put);
       else await put;
+    }
+    if (cachedError) {
+      const errRes = feedError(new Error("cached banner error"), "Banner");
+      errRes.headers.set("cache-control", "public, max-age=0, s-maxage=" + BANNER_ERROR_TTL);
+      return errRes;
     }
     return new Response(JSON.stringify({ banner, updated }), {
       headers: {
