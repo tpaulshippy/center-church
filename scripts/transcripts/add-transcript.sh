@@ -132,6 +132,8 @@ else
   KIND_DIR="public/sermons"; SHARE_DIR="/sermons"
   KIND_TITLE="Sermon"; NOUN="sermon"
   [ "$SERIES_GIVEN" -eq 0 ] && SERIES="Acts"
+  # Fallback only: the renderer below overrides this from a "Speaker:" /
+  # "Pastor <Name>" line in DESCRIPTION when --speaker was not given.
   [ "$SPEAKER_GIVEN" -eq 0 ] && SPEAKER="Rich Richardson"
   [ "$TEMPLATE_GIVEN" -eq 0 ] && TEMPLATE="public/sermons.html"
   [ "$BACK_LINK_GIVEN" -eq 0 ] && BACK_LINK="/sermons"
@@ -323,7 +325,7 @@ EOF
 fi
 
 mkdir -p "$(dirname "$OUTPUT")"
-export TITLE PUBDATE GUID AUDIO_URL DURATION DESCRIPTION SPEAKER SERIES TRANSCRIPT_TXT OUTPUT TEMPLATE TRANSCRIPT_WORDS PAUSE_GAP SPEAKER_MAP
+export TITLE PUBDATE GUID AUDIO_URL DURATION DESCRIPTION SPEAKER SPEAKER_GIVEN SERIES TRANSCRIPT_TXT OUTPUT TEMPLATE TRANSCRIPT_WORDS PAUSE_GAP SPEAKER_MAP
 python3 <<'EOF'
 import html, json, os, re
 
@@ -451,6 +453,23 @@ def chunk_paragraphs(text, timed, pause_gap):
 tpl = open(os.environ["TEMPLATE"]).read()
 title = os.environ["TITLE"]; speaker = os.environ["SPEAKER"]
 series = os.environ["SERIES"]; desc = os.environ["DESCRIPTION"]
+# Speaker attribution (see PUBLISHING.md): Spotify episodes end their
+# description with "Speaker: Full Name" — the line src/feed.js parses for
+# the archive. Parse it here too (then a "Pastor <Name>" mention), instead
+# of letting the bash Rich Richardson default tag every unspecified
+# sermon (which mis-tagged Frank Lundy's "Selections From Genesis 6-10").
+# An explicit --speaker (even empty) always wins.
+if os.environ.get("KIND") == "sermon" and os.environ.get("SPEAKER_GIVEN") != "1":
+    sm = re.search(r"\bSpeaker\s*:\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)", desc)
+    if not sm:
+        sm = re.search(r"\bPastor\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)", desc)
+    if sm:
+        speaker = sm.group(1).strip()
+# Strip the "Speaker:" attribution from the displayed description — own
+# line, or the trailing inline segment once whitespace is flattened. It
+# is publishing metadata, not reader-facing copy (mirrors src/feed.js).
+desc = re.sub(r"(?m)^\s*Speaker\s*:.*(?:\n|$)", "", desc)
+desc = re.sub(r"\s*\bSpeaker\s*:\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\s*$", "", desc).strip()
 pubdate = os.environ["PUBDATE"]; duration = os.environ["DURATION"]
 audio = os.environ["AUDIO_URL"]; guid = os.environ["GUID"]
 raw = open(os.environ["TRANSCRIPT_TXT"]).read().strip()

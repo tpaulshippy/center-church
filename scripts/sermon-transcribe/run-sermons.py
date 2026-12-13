@@ -32,16 +32,28 @@ def slug_for(title):
     base = re.sub(r"^(the|a|an)\s+", "", base, flags=re.I)
     return "transcript-" + kebab(base)
 
-def speaker_series(title):
+def speaker_series(title, desc=""):
     m = re.match(r"\s*guest\s+speaker\s*:\s*(.+)", title, re.I)
     if m:
         rest = m.group(1).strip()
         pm = re.match(r"(.+?)\s*\(.+\)\s*$", rest)
         name = pm.group(1).strip() if pm else rest
         return name, ""
+    # Feed convention (PUBLISHING.md): episodes end their description with
+    # "Speaker: Full Name" — the same line src/feed.js parses for the
+    # archive. Without this, non-Acts/non-guest episodes (e.g. Frank
+    # Lundy's "Selections From Genesis 6-10") fell through to
+    # add-transcript.sh's Rich Richardson default. Fall back to a
+    # "Pastor Full Name" attribution in the description prose.
+    speaker = None
+    sm = re.search(r"\bSpeaker\s*:\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)", desc or "")
+    if not sm:
+        sm = re.search(r"\bPastor\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)", desc or "")
+    if sm:
+        speaker = sm.group(1).strip()
     if re.match(r"\s*acts\b", title, re.I):
-        return None, None  # defaults: Rich Richardson / Acts
-    return None, ""  # Rich default speaker, no series
+        return speaker, None  # series defaults to Acts; speaker None -> Rich
+    return speaker, ""  # speaker None -> Rich default, no series
 
 def run(cmd, env=None):
     e = dict(os.environ)
@@ -109,7 +121,7 @@ def _run(start, maxn):
         slug = slug_for(item["title"])
         if os.path.exists(os.path.join(REPO, "public/sermons", slug + ".html")):
             slug = slug + "-" + item["pubdate"].replace("-", "")
-        speaker, series = speaker_series(item["title"])
+        speaker, series = speaker_series(item["title"], item.get("desc", ""))
         log(f"[{n}] START {item['title']} slug={slug} speaker={speaker!r} series={series!r}")
         for f in [OUT + ".mp3", "/tmp/sermon-src.bin", OUT + ".wav"]:
             run(["rm", "-f", f])
