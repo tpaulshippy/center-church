@@ -90,8 +90,13 @@ export async function getFeed(request, ctx, feedUrl, cachePath) {
     const data = await cached.json();
     if (data && data.items && data.items.length) return data;
   }
+  // Anchor sends s-maxage≈1 week on the RSS, so without an explicit
+  // subrequest TTL a colo can hand back a week-old feed and edits made in
+  // Spotify for Creators (dates, descriptions) never show up. Pin the
+  // upstream cache to our own TTL so the parsed feed refreshes like the API.
   const rssRes = await fetch(feedUrl, {
     headers: { "user-agent": "CenterChurchSite/1.0 (+https://centergilbert.com)" },
+    cf: { cacheTtl: SERMON_API_TTL, cacheEverything: true },
   });
   if (!rssRes.ok) throw new Error("feed status " + rssRes.status);
   const items = parseFeed(await rssRes.text());
