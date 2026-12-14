@@ -39,12 +39,22 @@ export function escapeHtml(s) {
     .replace(/'/g, "&#39;");
 }
 
-// Escape a plain-text description and turn bare http(s) URLs into links,
-// so notes/links that publishers paste into an episode description are
-// clickable instead of dead text. Newlines are left intact (rendered with
+// Escape a plain-text description and turn links into anchors, so notes and
+// URLs that publishers paste into an episode description are clickable
+// instead of dead text. Handles both bare http(s) URLs and markdown-style
+// [label](url) links. Newlines are left intact (rendered with
 // `white-space: pre-line`). Escaping first keeps this XSS-safe.
 export function linkifyHtml(text) {
-  return escapeHtml(text).replace(/\bhttps?:\/\/[^\s<>"']+/gi, (raw) => {
+  const esc = escapeHtml(text);
+  const md = [];
+  const withoutMd = esc.replace(
+    /\[\s*([^\]]{1,200}?)\s*\]\(\s*(https?:\/\/[^\s)]+)\s*\)/g,
+    (_m, label, url) => {
+      md.push('<a href="' + url + '" target="_blank" rel="noopener">' + label + "</a>");
+      return "\u0000" + (md.length - 1) + "\u0000";
+    }
+  );
+  const linked = withoutMd.replace(/\bhttps?:\/\/[^\s<>"']+/gi, (raw) => {
     let url = raw;
     let trail = "";
     while (/[.,;:!?)\]]$/.test(url)) {
@@ -53,6 +63,7 @@ export function linkifyHtml(text) {
     }
     return '<a href="' + url + '" target="_blank" rel="noopener">' + url + "</a>" + trail;
   });
+  return linked.replace(/\u0000(\d+)\u0000/g, (_m, i) => md[Number(i)] || "");
 }
 
 // Anchor/Spotify episode audio comes as a tracking redirect// (…/podcast/play/<id>/<url-encoded-mp3>) which privacy-focused browsers
