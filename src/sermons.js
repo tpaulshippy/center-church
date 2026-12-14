@@ -1,5 +1,5 @@
 import { SERMON_FEED_URL, PODCAST_FEED_URL, CLASS_FEED_URL, SERMON_API_TTL, getFeed, feedError, handleFeedSearch, isClassTitle } from "./feed.js";
-import { detectSeries } from "./series.js";
+import { detectSeries, classSeriesOf } from "./series.js";
 
 export async function handleSermons(request, ctx) {
   try {
@@ -28,8 +28,11 @@ export async function handleSermonSearch(request, ctx) {
 
 // Classes have their own feed and cache entry ("/api/classes-feed"); the
 // isClassTitle include predicate is a safety-net partition over that feed.
+// Class series come from the study, not the track prefix (see classSeriesOf),
+// so the filter lists Philippians, Psalms of Ascent, Hebrews… rather than
+// "Sunday School Class" and "Core Studies".
 export async function handleClassesSearch(request, ctx) {
-  return handleFeedSearch(request, ctx, CLASS_FEED_URL, "/api/classes-feed", "Class", (it) => isClassTitle(it.title));
+  return handleFeedSearch(request, ctx, CLASS_FEED_URL, "/api/classes-feed", "Class", (it) => isClassTitle(it.title), classSeriesOf);
 }
 
 export async function handlePodcast(request, ctx) {

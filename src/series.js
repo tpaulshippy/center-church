@@ -56,6 +56,52 @@ export function seriesKeyOf(title) {
   return null;
 }
 
+// Class episodes are named "<track>: <study>" ("Sunday School Class:
+// Philippians - Rejoice in the Lord Part 3", "Core Studies: Ruth (Week 1)").
+// The track is the schedule, not the series, so class series are derived from
+// the study itself: Philippians, Psalms of Ascent, Hebrews, Ephesians, Ruth,
+// What We Believe, and so on.
+const CLASS_PREFIX = /^(?:Sunday School Class|Core Studies|Core Study)\s*:\s*/i;
+
+// "Week 3" / "(Week 3)" / "Part 4" qualify an installment, not the series.
+function stripInstallment(s) {
+  return String(s || "")
+    .replace(/\(\s*week\s*\d+\s*\)/gi, " ")
+    .replace(/\bweek\s*\d+\b/gi, " ")
+    .replace(/\bpart\s*\d+\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Psalms 120–134 are the Songs of Ascents; the class feed labels them by
+// chapter range, so that block gets its own series name.
+function psalmsSeriesOf(t) {
+  const m = String(t || "").match(/^psalms?\s+(\d+)/i);
+  if (!m) return null;
+  const first = parseInt(m[1], 10);
+  return first >= 120 && first <= 134 ? "Psalms of Ascent" : "Psalms";
+}
+
+export function classSeriesOf(title) {
+  const raw = String(title || "").trim();
+  if (!CLASS_PREFIX.test(raw)) return seriesKeyOf(raw);
+  const t = raw.replace(CLASS_PREFIX, "").trim();
+  if (!t) return null;
+  const psalms = psalmsSeriesOf(t);
+  if (psalms) return { kind: "book", name: psalms };
+  const book = bookFromTitle(t) || bookFromTitle(t.replace(/\bchapters?\b/gi, " "));
+  if (book) return { kind: "book", name: book };
+  const cleaned = stripInstallment(t);
+  const bare = cleaned.toLowerCase().replace(/[.\s]+$/, "");
+  if (BIBLE_BOOKS[bare]) return { kind: "book", name: BIBLE_BOOKS[bare] };
+  const head = cleaned.split(" - ")[0].trim();
+  if (head && head !== cleaned) {
+    const hb = BIBLE_BOOKS[head.toLowerCase()];
+    return hb ? { kind: "book", name: hb } : { kind: "topical", name: head };
+  }
+  return cleaned ? { kind: "topical", name: cleaned } : null;
+}
+
 // The current series is whatever most of the recent sermons belong to, so
 // one-offs (anniversary services, guest speakers) don't change the
 // spotlight and a new series takes over on its own after a few weeks.

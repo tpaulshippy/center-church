@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { bookFromTitle, seriesKeyOf, detectSeries } from "../src/series.js";
+import { bookFromTitle, seriesKeyOf, detectSeries, classSeriesOf } from "../src/series.js";
 
 describe("bookFromTitle", () => {
   it("matches a plain book reference", () => {
@@ -92,5 +92,51 @@ describe("detectSeries", () => {
     assert.equal(s.kind, "latest");
     assert.equal(s.sermons.length, 1);
     assert.equal(s.sermons[0].title, "Easter Sunday");
+  });
+});
+
+describe("classSeriesOf", () => {
+  it("uses the study, not the track prefix, as the series", () => {
+    assert.deepEqual(classSeriesOf("Sunday School Class: Philippians - Rejoice in the Lord Part 4"), {
+      kind: "book",
+      name: "Philippians",
+    });
+    assert.deepEqual(classSeriesOf("Core Studies: Ephesians 1-3 (Week 7)"), { kind: "book", name: "Ephesians" });
+    assert.deepEqual(classSeriesOf("Core Studies: Ruth (Week 1)"), { kind: "book", name: "Ruth" });
+  });
+
+  it("groups the Psalms of Ascent block under its own series", () => {
+    for (const t of ["Sunday School Class: Psalms 120-122", "Sunday School Class: Psalms 131-134"]) {
+      assert.deepEqual(classSeriesOf(t), { kind: "book", name: "Psalms of Ascent" });
+    }
+    assert.deepEqual(classSeriesOf("Sunday School Class: Psalms 51"), { kind: "book", name: "Psalms" });
+  });
+
+  it("merges one book taught across both tracks and title spellings", () => {
+    for (const t of [
+      "Sunday School Class: Hebrews 10-11 Week 4",
+      "Core Studies: Hebrews 5-9",
+      "Core Study: Hebrews 8 & 9a",
+      "Core Studies: Hebrews chapter 7",
+      "Core Studies: Hebrews  6",
+    ]) {
+      assert.equal(classSeriesOf(t).name, "Hebrews", t);
+    }
+  });
+
+  it("keeps topical runs and drops installment qualifiers", () => {
+    assert.deepEqual(classSeriesOf("Core Studies: What We Believe - About the Trinity (Week 4)"), {
+      kind: "topical",
+      name: "What We Believe",
+    });
+    assert.deepEqual(classSeriesOf("Core Studies: Elijah + Elisha Week 4"), {
+      kind: "topical",
+      name: "Elijah + Elisha",
+    });
+    assert.deepEqual(classSeriesOf("Core Studies: Ecclesiology"), { kind: "topical", name: "Ecclesiology" });
+  });
+
+  it("falls back to sermon series rules for unprefixed titles", () => {
+    assert.deepEqual(classSeriesOf("Acts 19:1-20"), { kind: "book", name: "Acts" });
   });
 });
