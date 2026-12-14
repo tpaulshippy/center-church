@@ -130,7 +130,7 @@ export function monthLabel(id) {
 // Filter dropdown contents, computed over the full feed so the lists stay
 // complete: distinct speakers (A–Z), series grouped like detectSeries
 // (most recent first), and months present in the feed (newest first).
-export function buildFacets(items) {
+export function buildFacets(items, seriesOf = seriesKeyOf) {
   const speakers = new Map();
   const series = new Map();
   const months = new Map();
@@ -140,7 +140,7 @@ export function buildFacets(items) {
       e.count += 1;
       speakers.set(it.speaker, e);
     }
-    const k = seriesKeyOf(it.title);
+    const k = seriesOf(it.title);
     if (k) {
       const id = k.kind + ":" + k.name.toLowerCase();
       const e = series.get(id) || { name: k.name, kind: k.kind, count: 0, last: idx };
@@ -168,7 +168,7 @@ export function buildFacets(items) {
 // Paginated, searchable, filterable archive over a full feed. q matches
 // title, speaker, and description; speaker/series/month narrow it further
 // (all combined with AND). Empty values browse everything, newest first.
-export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label, include) {
+export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label, include, seriesOf = seriesKeyOf) {
   try {
     const url = new URL(request.url);
     const qRaw = (url.searchParams.get("q") || "").trim().slice(0, 60);
@@ -180,7 +180,7 @@ export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label, 
     const per = Math.min(50, Math.max(5, parseInt(url.searchParams.get("per") || "10", 10) || 10));
     const feed = await getFeed(request, ctx, feedUrl, cachePath);
     const partitioned = include ? feed.items.filter(include) : feed.items;
-    const facets = buildFacets(partitioned);
+    const facets = buildFacets(partitioned, seriesOf);
     let filtered = partitioned;
     if (q) {
       filtered = filtered.filter((it) => ((it.title || "") + " " + (it.speaker || "") + " " + (it.description || "")).replace(/\s+/g, " ").toLowerCase().includes(q));
@@ -192,7 +192,7 @@ export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label, 
     if (seriesRaw) {
       const s = seriesRaw.toLowerCase();
       filtered = filtered.filter((it) => {
-        const k = seriesKeyOf(it.title);
+        const k = seriesOf(it.title);
         return k && k.name.toLowerCase() === s;
       });
     }

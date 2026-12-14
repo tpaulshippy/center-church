@@ -139,6 +139,27 @@ describe("routing", () => {
     assert.equal(body.items[0].title, "Core Studies: Ruth (Week 1)");
   });
 
+  it("GET /api/classes/search facets name the study, not the track", async () => {
+    const res = await worker.fetch(new Request("https://centergilbert.com/api/classes/search"), makeEnv(), {});
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    const names = body.facets.series.map((s) => s.name);
+    assert.ok(!names.includes("Sunday School Class"), "unexpected track series: " + JSON.stringify(names));
+    assert.ok(!names.includes("Core Studies"), "unexpected track series: " + JSON.stringify(names));
+  });
+
+  it("GET /api/classes/search?series=Psalms of Ascent narrows to that run", async () => {
+    const res = await worker.fetch(
+      new Request("https://centergilbert.com/api/classes/search?series=" + encodeURIComponent("Psalms of Ascent")),
+      makeEnv(),
+      {}
+    );
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.total, 1);
+    assert.equal(body.items[0].title, "Sunday School Class: Psalms 131-134");
+  });
+
   it("GET /api/sermons/search?q=psalms excludes classes and their facets", async () => {
     const res = await worker.fetch(
       new Request("https://centergilbert.com/api/sermons/search?q=psalms"),
