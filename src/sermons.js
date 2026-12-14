@@ -43,6 +43,7 @@ export async function handlePodcast(request, ctx) {
         speaker: it.speaker,
         date: it.date,
         description: it.description,
+        description_html: it.description_html,
         audio: it.audio,
         link: it.link,
         ...(it.duration ? { duration: it.duration } : {}),

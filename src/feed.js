@@ -1,5 +1,5 @@
 import { SPEAKER_MAP, SPEAKER_NAMES } from "../speakers.js";
-import { cleanText, cleanRichText, directAudio } from "./text.js";
+import { cleanText, cleanRichText, directAudio, linkifyHtml } from "./text.js";
 import { seriesKeyOf } from "./series.js";
 
 export const SERMON_FEED_URL = "https://hub.centergilbert.com/media/podcast/30626/feed.rss";
@@ -41,7 +41,18 @@ export function parseFeed(xml) {
     const flatDesc = cleanText(rawDesc);
     const proseSpeaker =
       SPEAKER_NAMES.find((n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(flatDesc)) || "";
-    const shownDesc = richDesc
+    // Editors (Spotify for Creators) sometimes save the whole description as
+    // one <p>, so the "Speaker:" tag lands mid-sentence at the end instead of
+    // on its own line. Strip that trailing tag too, otherwise it reads as
+    // "...class notes: <url>Speaker: Jim Hubek".
+    let descBody = richDesc;
+    if (!tagMatch) {
+      const inline = descBody.match(/\s*(?:^|\s)Speaker\s*:\s*[^.\n]{2,60}\s*$/i);
+      if (inline && inline.index !== undefined && descBody.length - inline.index < 90) {
+        descBody = descBody.slice(0, inline.index);
+      }
+    }
+    const shownDesc = descBody
       .split("\n")
       .filter((line) => !/^\s*Speaker\s*:/i.test(line))
       .join("\n")
@@ -57,6 +68,7 @@ export function parseFeed(xml) {
       speaker,
       guid,
       description: shownDesc,
+      description_html: linkifyHtml(shownDesc),
       link: get(/<link>([\s\S]*?)<\/link>/i),
       audio: enclosure.trim(),
       image: image.trim(),
@@ -196,6 +208,7 @@ export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label, 
       guid: it.guid,
       date: it.date,
       description: it.description,
+      description_html: it.description_html,
       audio: it.audio,
       link: it.link,
       ...(it.duration ? { duration: it.duration } : {}),

@@ -321,7 +321,7 @@
         : "";
       var longDesc = it.description && it.description.length > 220;
       var desc = it.description
-        ? '<p class="sermon-desc' + (longDesc ? ' clamped' : '') + '" data-desc>' + esc(it.description) + "</p>" +
+        ? '<p class="sermon-desc' + (longDesc ? ' clamped' : '') + '" data-desc>' + (it.description_html || esc(it.description)) + "</p>" +
           (longDesc ? '<button class="sermon-more" type="button" data-more aria-expanded="false">See more</button>' : '')
         : "";
       var titleHtml = esc(it.title);

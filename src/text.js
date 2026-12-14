@@ -30,8 +30,32 @@ export function cleanRichText(s) {
   return out.join("\n").trim();
 }
 
-// Anchor/Spotify episode audio comes as a tracking redirect
-// (…/podcast/play/<id>/<url-encoded-mp3>) which privacy-focused browsers
+export function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Escape a plain-text description and turn bare http(s) URLs into links,
+// so notes/links that publishers paste into an episode description are
+// clickable instead of dead text. Newlines are left intact (rendered with
+// `white-space: pre-line`). Escaping first keeps this XSS-safe.
+export function linkifyHtml(text) {
+  return escapeHtml(text).replace(/\bhttps?:\/\/[^\s<>"']+/gi, (raw) => {
+    let url = raw;
+    let trail = "";
+    while (/[.,;:!?)\]]$/.test(url)) {
+      trail = url.slice(-1) + trail;
+      url = url.slice(0, -1);
+    }
+    return '<a href="' + url + '" target="_blank" rel="noopener">' + url + "</a>" + trail;
+  });
+}
+
+// Anchor/Spotify episode audio comes as a tracking redirect// (…/podcast/play/<id>/<url-encoded-mp3>) which privacy-focused browsers
 // block. Unwrap it to the underlying direct mp3 URL so <audio> plays
 // everywhere. Non-Anchor URLs pass through unchanged.
 export function directAudio(url) {
