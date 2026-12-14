@@ -1,7 +1,7 @@
 import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../worker.js";
-import { SERMON_FEED_URL, PODCAST_FEED_URL } from "../src/feed.js";
+import { SERMON_FEED_URL, PODCAST_FEED_URL, CLASS_FEED_URL } from "../src/feed.js";
 
 const DIRECT = "https://example.com/ep1.mp3";
 const TRACKING = "https://anchor.fm/s/abc/podcast/play/999/" + encodeURIComponent(DIRECT);
@@ -142,6 +142,12 @@ describe("routing", () => {
     const res = await worker.fetch(new Request("https://centergilbert.com/add-sermon"), makeEnv(), {});
     assert.equal(res.status, 302);
     assert.ok(res.headers.get("location").includes("creators.spotify.com"), res.headers.get("location"));
+  });
+
+  it("GET /classes-feed.xml 301s to the classes podcast feed", async () => {
+    const res = await worker.fetch(new Request("https://centergilbert.com/classes-feed.xml"), makeEnv(), {});
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), CLASS_FEED_URL);
   });
 
   it("GET /go/shippy redirects to Church Center", async () => {

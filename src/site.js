@@ -1,4 +1,5 @@
 import { logApp } from "./logging.js";
+import { CLASS_FEED_URL } from "./feed.js";
 
 // Short links for small groups: centergilbert.com/go/<slug> -> Church Center group.
 export const GROUP_SHORT_LINKS = {
@@ -44,6 +45,11 @@ export async function handleSite(request, env) {
     return env.ASSETS.fetch(
       new Request(new URL("/add-sermon-guide.html", request.url), request)
     );
+  }
+  // Legacy filtered classes feed URL: permanently redirect feed readers
+  // and directories to the Classes podcast's own Anchor feed.
+  if (url.pathname === "/classes-feed.xml" || url.pathname === "/classes-feed.xml/") {
+    return Response.redirect(CLASS_FEED_URL, 301);
   }
   const res = await env.ASSETS.fetch(request);
 

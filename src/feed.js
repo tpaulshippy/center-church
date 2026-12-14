@@ -4,6 +4,8 @@ import { seriesKeyOf } from "./series.js";
 
 export const SERMON_FEED_URL = "https://hub.centergilbert.com/media/podcast/30626/feed.rss";
 export const PODCAST_FEED_URL = "https://anchor.fm/s/e750e370/podcast/rss";
+// Classes podcast (Center Church | Classes); its episode GUIDs match the hub-feed copies.
+export const CLASS_FEED_URL = "https://anchor.fm/s/11b69e79c/podcast/rss";
 export const SERMON_API_TTL = 300; // seconds to cache the parsed feed; short so newly published sermons show up within minutes
 export const CALENDAR_API_TTL = 300;
 
