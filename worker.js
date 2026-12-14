@@ -1,4 +1,4 @@
-import { handleSermons, handleSermonSearch, handlePodcast, handlePodcastSearch } from "./src/sermons.js";
+import { handleSermons, handleSermonSearch, handleClassesSearch, handlePodcast, handlePodcastSearch } from "./src/sermons.js";
 import { handleCalendar } from "./src/calendar.js";
 import { handleBanner } from "./src/banner.js";
 import { handlePrayer } from "./src/prayer.js";
@@ -15,6 +15,9 @@ export default {
       }
       if (url.pathname === "/api/sermons") {
         return handleSermons(request, ctx);
+      }
+      if (url.pathname === "/api/classes/search") {
+        return handleClassesSearch(request, ctx);
       }
       if (url.pathname === "/api/podcast/search") {
         return handlePodcastSearch(request, ctx);

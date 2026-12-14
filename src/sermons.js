@@ -1,14 +1,15 @@
-import { SERMON_FEED_URL, PODCAST_FEED_URL, SERMON_API_TTL, getFeed, feedError, handleFeedSearch } from "./feed.js";
+import { SERMON_FEED_URL, PODCAST_FEED_URL, CLASS_FEED_URL, SERMON_API_TTL, getFeed, feedError, handleFeedSearch, isClassTitle } from "./feed.js";
 import { detectSeries } from "./series.js";
 
 export async function handleSermons(request, ctx) {
   try {
     const feed = await getFeed(request, ctx, SERMON_FEED_URL, "/api/sermons-feed");
+    const items = feed.items.filter((it) => !isClassTitle(it.title));
     const payload = {
       updated: feed.updated,
-      total: feed.items.length,
-      latest: feed.items.slice(0, 6),
-      series: detectSeries(feed.items),
+      total: items.length,
+      latest: items.slice(0, 6),
+      series: detectSeries(items),
     };
     return new Response(JSON.stringify(payload), {
       headers: {
@@ -22,7 +23,13 @@ export async function handleSermons(request, ctx) {
 }
 
 export async function handleSermonSearch(request, ctx) {
-  return handleFeedSearch(request, ctx, SERMON_FEED_URL, "/api/sermons-feed", "Sermon");
+  return handleFeedSearch(request, ctx, SERMON_FEED_URL, "/api/sermons-feed", "Sermon", (it) => !isClassTitle(it.title));
+}
+
+// Classes have their own feed and cache entry ("/api/classes-feed"); the
+// isClassTitle include predicate is a safety-net partition over that feed.
+export async function handleClassesSearch(request, ctx) {
+  return handleFeedSearch(request, ctx, CLASS_FEED_URL, "/api/classes-feed", "Class", (it) => isClassTitle(it.title));
 }
 
 export async function handlePodcast(request, ctx) {

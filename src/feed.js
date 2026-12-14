@@ -9,6 +9,13 @@ export const CLASS_FEED_URL = "https://anchor.fm/s/11b69e79c/podcast/rss";
 export const SERMON_API_TTL = 300; // seconds to cache the parsed feed; short so newly published sermons show up within minutes
 export const CALENDAR_API_TTL = 300;
 
+// Class episodes are identified by title prefix; this guards both sides —
+// sermons exclude class copies still in the hub feed, and the classes
+// include predicate is a safety net over the classes feed.
+export function isClassTitle(title) {
+  return /^(Sunday School Class|Core Studies|Core Study):\s/.test(String(title || "").trim());
+}
+
 export function parseFeed(xml) {
   const items = [];
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
@@ -149,7 +156,7 @@ export function buildFacets(items) {
 // Paginated, searchable, filterable archive over a full feed. q matches
 // title, speaker, and description; speaker/series/month narrow it further
 // (all combined with AND). Empty values browse everything, newest first.
-export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label) {
+export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label, include) {
   try {
     const url = new URL(request.url);
     const qRaw = (url.searchParams.get("q") || "").trim().slice(0, 60);
@@ -160,8 +167,9 @@ export async function handleFeedSearch(request, ctx, feedUrl, cachePath, label) 
     const month = /^\d{4}-\d{2}$/.test(monthParam) ? monthParam : "";
     const per = Math.min(50, Math.max(5, parseInt(url.searchParams.get("per") || "10", 10) || 10));
     const feed = await getFeed(request, ctx, feedUrl, cachePath);
-    const facets = buildFacets(feed.items);
-    let filtered = feed.items;
+    const partitioned = include ? feed.items.filter(include) : feed.items;
+    const facets = buildFacets(partitioned);
+    let filtered = partitioned;
     if (q) {
       filtered = filtered.filter((it) => ((it.title || "") + " " + (it.speaker || "") + " " + (it.description || "")).replace(/\s+/g, " ").toLowerCase().includes(q));
     }

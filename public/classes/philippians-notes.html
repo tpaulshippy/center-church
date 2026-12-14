@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philippians Class Notes — Rejoice in the Lord — Center Church Gilbert</title>
+  <meta name="description" content="Read Jim Hubek's class notes for Center Church's six-week Sunday School series through Philippians 1–4 (October–November 2026) — or download them as a PDF." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=23" />
+  <link rel="stylesheet" href="/transcript.css?v=3" />
+  <style>
+    /* Philippians class notes — long-form reading styles scoped to this
+       page only (the shared stylesheets stay untouched). Colours use the
+       theme tokens from styles.css, so the page follows light/dark. */
+    html { scroll-padding-top: 6rem; }
+    .phil-notes-wrap { max-width: 46rem; }
+    .phil-notes-head .transcript-desc { max-width: 42rem; }
+    .phil-notes-head .btn-row { margin-top: 1.4rem; }
+
+    .phil-notes { font-size: 1.06rem; line-height: 1.72; color: var(--text); }
+    .phil-notes p { margin-bottom: 1rem; overflow-wrap: break-word; }
+
+    /* Printed-header logo: the image sits on white, so it is presented
+       as a small white plate in both themes (intentional in dark mode,
+       where it reads as the printed sheet's header). */
+    .phil-notes p.phil-notes-logo {
+      max-width: 30rem; margin: 0 auto 2.4rem; padding: 1rem 1.4rem;
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 16px 36px -24px var(--shadow);
+    }
+    .phil-notes p.phil-notes-logo img { width: 100%; height: auto; }
+
+    /* Contents list at the top of the notes */
+    .phil-notes .phil-notes-toc-title {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem;
+    }
+    .phil-notes > ul:first-of-type {
+      list-style: none; padding: 0.55rem 1.4rem; margin-bottom: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    }
+    .phil-notes > ul:first-of-type li { margin: 0; padding: 0.55rem 0; line-height: 1.45; }
+    .phil-notes > ul:first-of-type li + li { border-top: 1px solid var(--border); }
+    .phil-notes > ul:first-of-type a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .phil-notes > ul:first-of-type a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Week headings: chapter breaks with room for the sticky header */
+    .phil-notes h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.015em;
+      margin: 3.25rem 0 1.25rem; padding-top: 2.25rem;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 6rem;
+    }
+    .phil-notes h1:first-of-type { margin-top: 2.75rem; padding-top: 0; border-top: 0; }
+    .phil-notes h1 a[id] { scroll-margin-top: 6rem; }
+
+    /* Opening verse line under each week heading */
+    .phil-notes > h1 + p {
+      border-left: 3px solid var(--accent-soft); padding-left: 1.1rem;
+      margin-bottom: 1.6rem; font-size: 1.08rem; line-height: 1.6;
+    }
+    /* Bold-only paragraphs are the notes' subheads (e.g. "Conclusion") */
+    .phil-notes > p:has(> strong:only-child) {
+      font-family: var(--font-display); font-size: 1.18rem; font-weight: 700;
+      line-height: 1.35; letter-spacing: -0.01em;
+      margin: 1.9rem 0 0.8rem;
+    }
+    .phil-notes > h1 + p:has(> strong:only-child) {
+      font-family: var(--font-body); font-size: 1.08rem; font-weight: 600; line-height: 1.6;
+      margin: 0 0 1.6rem;
+    }
+
+    /* Nested note lists */
+    .phil-notes ol, .phil-notes ul { margin-bottom: 1.15rem; padding-left: 1.65rem; }
+    .phil-notes li { margin-bottom: 0.45rem; overflow-wrap: break-word; }
+    .phil-notes li > ol, .phil-notes li > ul { margin: 0.45rem 0 0.6rem; }
+
+    .phil-notes hr.phil-notes-rule { border: 0; border-top: 1px solid var(--border); margin: 2.25rem 0; }
+    .phil-notes a:focus-visible, .phil-notes-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .phil-notes-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .phil-notes-end .transcript-back { margin-bottom: 0; }
+
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 4.75rem; }
+      .phil-notes { font-size: 1.02rem; }
+      .phil-notes p.phil-notes-logo { padding: 0.8rem 1rem; margin-bottom: 1.8rem; }
+      .phil-notes ol, .phil-notes ul { padding-left: 1.4rem; }
+      .phil-notes li > ol, .phil-notes li > ul { padding-left: 1.25rem; }
+      .phil-notes > ul:first-of-type { padding-inline: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Center Church home">
+        <img class="brand-logo brand-logo-dark" src="/logo.png" alt="Center Church" />
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li class="has-menu">
+            <a href="/visit">New?</a>
+            <ul class="dropdown">
+              <li><a href="/visit">Plan Your Visit</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a href="/connect">Connect</a>
+            <ul class="dropdown">
+              <li><a href="/connect">Ministries</a></li>
+              <li><a href="/calendar">Church Calendar</a></li>
+              <li><a href="https://centerchurchgilbert.churchcenter.com/groups/small-groups?enrollment=open_signup%2Crequest_to_join&filter=enrollment">Find a Small Group</a></li>
+              <li><a href="https://centerchurchgilbert.churchcenter.com/registrations">Serve With Us</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a href="/about">About</a>
+            <ul class="dropdown">
+              <li><a href="/about">Our Mission</a></li>
+              <li><a href="/beliefs">Our Beliefs</a></li>
+              <li><a href="/leadership">Leadership</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a class="active" href="/sermons">Resources</a>
+            <ul class="dropdown">
+              <li><a href="/sermons">Sermons</a></li>
+              <li><a class="active" href="/classes">Classes</a></li>
+              <li><a href="/podcast">Fixed on Jesus Podcast</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="https://centerchurchgilbert.churchcenter.com/login?return=/home">Login to the App</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-dark" href="https://pushpay.com/g/centergilbert">GIVE</a>
+        <button class="hamburger" data-menu-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" data-mobile-menu>
+      <details>
+        <summary>New?</summary>
+        <a href="/visit">Plan Your Visit</a>
+        <a href="/contact">Contact Us</a>
+      </details>
+      <details>
+        <summary>Connect</summary>
+        <a href="/connect">Ministries</a>
+        <a href="/calendar">Church Calendar</a>
+        <a href="https://centerchurchgilbert.churchcenter.com/groups/small-groups?enrollment=open_signup%2Crequest_to_join&filter=enrollment">Find a Small Group</a>
+        <a href="https://centerchurchgilbert.churchcenter.com/registrations">Serve With Us</a>
+        <a href="/contact">Contact Us</a>
+      </details>
+      <details>
+        <summary>About</summary>
+        <a href="/about">Our Mission</a>
+        <a href="/beliefs">Our Beliefs</a>
+        <a href="/leadership">Leadership</a>
+      </details>
+      <details>
+        <summary>Resources</summary>
+        <a href="/sermons">Sermons</a>
+        <a href="/classes">Classes</a>
+        <a href="/podcast">Fixed on Jesus Podcast</a>
+      </details>
+      <a class="mobile-give" href="https://pushpay.com/g/centergilbert">Give</a>
+      <a class="mobile-login" href="https://centerchurchgilbert.churchcenter.com/login?return=/home">Login to the App</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container phil-notes-wrap">
+        <div class="transcript-head phil-notes-head">
+          <a class="transcript-back" href="/classes">&larr; All classes</a>
+          <h1 class="display-lg">Philippians — Rejoice in the Lord</h1>
+          <p class="transcript-meta">Jim Hubek · Sunday School Class · October–November 2026</p>
+          <p class="transcript-desc">The notes for all six weeks of Jim Hubek&rsquo;s Sunday School series through Philippians — read them here, or download the PDF to take along.</p>
+          <div class="btn-row">
+            <a class="btn btn-dark" href="/classes/philippians-notes.pdf" download>Download PDF</a>
+            <a class="btn btn-outline" href="https://open.spotify.com/show/53WbcR9eRtqsDC18EqiSaK">Listen to the series</a>
+          </div>
+        </div>
+        <div class="transcript phil-notes">
+        <p class="phil-notes-logo"><img src="/classes/philippians-notes-image.jpg" alt="Center Church — Fixed on Jesus"></p>
+        <p class="phil-notes-toc-title">Contents</p>
+        <ul>
+          <li><a href="#_Toc248079915">Week 1- (Philippians 1:1-11) Praying with Joy</a></li>
+          <li><a href="#_Toc248079916">Week 2- (Philippians 1:12-26) Joy at the Advancement of the Gospel</a></li>
+          <li><a href="#_Toc248079917">Week 3- (Philippians 1:27-2:13) Joy in Persevering Unity</a></li>
+          <li><a href="#_Toc248079918">Week 4- (Philippians 2:14-30) Rejoicing with those who Rejoice</a></li>
+          <li><a href="#_Toc248079919">Week 5- (Philippians 3:1-21) Rejoice in the Lord our Prize</a></li>
+          <li><a href="#_Toc248079920">Week 6- (Philippians 4:1-23) Rejoice in the Lord Always</a></li>
+          <li><a href="#_Toc248079921">Appendix- Definitions and Further Reading</a></li>
+        </ul>
+        <h1><a id="_Toc248079915"></a>Week 1- (Philippians 1:1-11) Praying with Joy</h1>
+        <p><strong><sup>3</sup>I thank my God in all my remembrance of you, <sup>4</sup>always…making my prayer with joy</strong></p>
+        <p><strong>Paul prays “with joy” for the Philippians (1:3-8)</strong></p>
+        <ol>
+          <li>What does he pray? A prayer of thanksgiving for them (v3).</li>
+          <li>When does he pray? 
+          <ol>
+            <li>Upon every remembrance of them (v3).</li>
+            <li>Always, every time he prays for them (v4).</li>
+          </ol></li>
+          <li>Why does he pray thankfully <strong>with joy</strong>?
+          <ol>
+            <li>Because of their partnership/fellowship in the gospel (v5)
+            <ol>
+              <li>From the first day (Acts 16:14-15) until now (v5).</li>
+              <li>They have provided Paul monetary support-&gt;4:14-18.</li>
+              <li>But Paul is more grateful that they have unwaveringly hitched their lives to the gospel from day one. (Compare 1 Thess 1:2-5)</li>
+              <li>This is what Paul remembers every time he thinks of them (v4).</li>
+            </ol></li>
+            <li>Because God will complete the good work, he began in them (v6)
+            <ol>
+              <li>Paul is sure of this (very thing) because of God’s character.</li>
+              <li>Paul is sure of this because of God’s promise -&gt;Rom 8:29-30.</li>
+            </ol></li>
+            <li>Because they are partakers/partners with Paul of gospel grace (v7)
+            <ol>
+              <li>As Paul’s imprisonment continues.</li>
+              <li>As the gospel is advancing both in Paul’s prison and in Philippi.</li>
+              <li>“Partakers” in v7 is related to “partnership” in v5.</li>
+            </ol></li>
+            <li>Because he yearns for them with the affection of Christ Jesus (v8)
+            <ol>
+              <li>Phrases throughout v3-8 point to this affection for them
+              <ol>
+                <li>Thanking God in every remembrance (v3).</li>
+                <li>Always praying with joy (v4).</li>
+                <li>I hold you in my heart (v7) -It is right for me to feel this. </li>
+                <li>Paul yearns for them (v8) -God is my witness!</li>
+              </ol></li>
+              <li>The affection of Christ Jesus (v8)
+              <ol>
+                <li>Paul shares the same affection Jesus has for them.</li>
+                <li>Affection translates a word that means “inward parts”.</li>
+                <li>Those whom God holds dear are literally “in Christ”.</li>
+              </ol></li>
+            </ol></li>
+          </ol></li>
+          <li>Note that Paul does not always pray with joy for other churches
+          <ol>
+            <li>Compare with Galatians-&gt;No prayers for the foolish, bewitched ones.</li>
+            <li>There is no explicit mention of Paul’s joy in praying for any other church except the Thessalonians (1 Thess 1:2-6, 3:7-10).  </li>
+          </ol></li>
+        </ol>
+        <p><strong>Paul’s affectionate prayer for the Philippians (1:9-11)</strong>-&gt;See D.A. Carson’s book</p>
+        <ol>
+          <li>Paul’s request: That their love would abound more and more with knowledge and all discernment. (v9)</li>
+          <li>Goals for which Paul prays:
+          <ol>
+            <li>That they would approve/discover what is excellent (v9-10).</li>
+            <li>That they would be pure and blameless for the day of Christ (v10).</li>
+            <li>That they would be filled with Christ’s character/fruit (v11).</li>
+            <li>That God would be glorified and praised because of them (v11).</li>
+          </ol></li>
+          <li>In other words: Paul prays for a church that is doing well to keep improving in their ability to choose what is best and to keep growing in their character as the Day of Christ Jesus draws near. </li>
+        </ol>
+        <p><strong>Conclusion</strong></p>
+        <ol>
+          <li>Look outward for evidence of God’s good work in your fellow Christians. 
+          <ol>
+            <li>It brings joy and increases your affection for them.</li>
+            <li>It enables you to hold them in your heart and want to pray for them.</li>
+          </ol></li>
+          <li>Joyfully pray for the Christians with whom you partner and fellowship.
+          <ol>
+            <li>Pray that they would grow in their wisdom and discernment.</li>
+            <li>Pray that they would become more like Christ.</li>
+          </ol></li>
+          <li>Do all this even as you suffer through your own circumstances, like Paul.</li>
+        </ol>
+        <h1><a id="_Toc248079916"></a>Week 2- (Philippians 1:12-26) Joy at the Advancement of the Gospel</h1>
+        <p><strong><sup>18</sup>What then? Only that in every way … Christ is proclaimed, and in that I rejoice.  Yes, and I will rejoice!</strong></p>
+        <p><strong>Gospel Advancement in Prison (1:12-17)</strong></p>
+        <ol>
+          <li>Paul wants the Philippians to know about the gospel’s progress (v12-14).
+          <ol>
+            <li>He wants them to know (v12)
+            <ol>
+              <li>He desires it. He’s excited to tell them about it.</li>
+              <li>He calls them brothers, he considers them family.</li>
+            </ol></li>
+            <li>The gospel has advanced despite his imprisonment! 
+            <ol>
+              <li>The gospel has really advanced (v12).</li>
+              <li>Everyone knows he’s in prison for Christ (v13).
+              <ol>
+                <li>Imperial guard is literally the praetorium.</li>
+                <li>“For Christ” is literally “in Christ”, which implies
+                <ol>
+                  <li>He’s there because of Christ.</li>
+                  <li>He is closely associated with Christ.</li>
+                  <li>Dealing with Paul is like dealing with Christ.</li>
+                </ol></li>
+              </ol></li>
+              <li>Other brothers are confident to share the gospel (v14).
+              <ol>
+                <li>Paul’s example instills confidence in others.</li>
+                <li>To boldly speak the word without fear.</li>
+              </ol></li>
+            </ol></li>
+          </ol></li>
+          <li>The gospel advances regardless of the preacher’s motive (v15-17).
+          <ol>
+            <li>Some preach Christ from envy of Paul (v15, 17)
+            <ol>
+              <li>From rivalry -distinguishing themselves from Paul. </li>
+              <li>Out of selfish ambition-self-promotion/pride -&gt;James 3:14.</li>
+              <li>Not sincere-&gt;seeking to gain followers to spite Paul. </li>
+              <li>An accurate gospel message from one with selfish motives.</li>
+            </ol></li>
+            <li>Some preach Christ from good will with regards to Paul (v16)
+            <ol>
+              <li>From out of a heart of love for others (like Paul).</li>
+              <li>In solidarity with Paul in his defense of the gospel-&gt;1:7.</li>
+              <li>An accurate gospel message from one with selfless motives.</li>
+            </ol></li>
+          </ol></li>
+        </ol>
+        <p><strong>Paul rejoices in gospel preaching today and his salvation to come (1:18-26)</strong></p>
+        <ol>
+          <li>Paul’s choice in how to respond-&gt;What then? (v18)
+          <ol>
+            <li>Shall he be annoyed at those who preach insincerely?</li>
+            <li>Or shall he be grateful that the gospel advances, regardless?</li>
+            <li>He chooses to <strong>rejoice</strong> <strong>now</strong> that the gospel advances.</li>
+          </ol></li>
+          <li>Paul’s choice in what he wants next-&gt;He’s hard pressed to choose. (v21-26) 
+          <ol>
+            <li>To live is Christ (v21a).
+            <ol>
+              <li>If I am to live that means fruitful labor for me (v22).</li>
+              <li>And continuing to live is more necessary for your <strong>joy</strong> (v24-26).</li>
+            </ol></li>
+            <li>To die is gain (v21b).
+            <ol>
+              <li>If I die, I depart and be with Christ (v23b).</li>
+              <li>For that is far better (v23c).</li>
+            </ol></li>
+            <li>He determines that he <strong>will rejoice</strong> whether he lives or dies.</li>
+          </ol></li>
+          <li> Paul’s ability to rejoice is tied to his salvation (v19-20).
+          <ol>
+            <li>In v19 the word deliverance should be translated “salvation”.
+            <ol>
+              <li>He eagerly expects and hopes for his ultimate salvation, more so than his deliverance from prison. (v20a)</li>
+              <li>He desires to ever honor Christ whether he lives or dies (v20b).</li>
+            </ol></li>
+            <li>His salvation will turn out via two means
+            <ol>
+              <li>The prayers of the Philippians (v19a).</li>
+              <li>The help of the Spirit of Jesus (v19b).</li>
+            </ol></li>
+            <li>The fact that he rejoices now and will always rejoice (regardless of circumstance) is evidence that his salvation is still “turning out”. </li>
+          </ol></li>
+        </ol>
+        <p><strong>Conclusion</strong></p>
+        <ol>
+          <li>Our ability to rejoice regardless of circumstance is evidence that the Spirit is at work in us, finishing the good work of salvation that he began. </li>
+          <li>Prayers for other believers, matter (v19). They are God’s means of enabling them to rejoice in every circumstance, to continue in the faith and to experience their ultimate salvation/deliverance, also.</li>
+        </ol>
+        <h1><a id="_Toc248079917"></a>Week 3- (Philippians 1:27-2:13) Joy in Persevering Unity</h1>
+        <p><strong><sup>2</sup>Complete my joy by being of the same mind, having the same love, being in full accord and of one mind. </strong></p>
+        <p><strong>Paul’s commands to persevere in unity (1:27-2:13)</strong></p>
+        <ol>
+          <li>Conduct your affairs worthy of the gospel (1:27-30).
+          <ol>
+            <li>“Conduct your affairs” literally means to live like a citizen,
+            <ol>
+              <li>Live as if the celestial city were your home.</li>
+              <li>Live here as if God is your Father and Jesus is your Lord. </li>
+            </ol></li>
+            <li>What does such conduct look like? (v27-28)
+            <ol>
+              <li>You (collectively) are standing firm (or persevering)-&gt;4:1.
+              <ol>
+                <li>In unity: one spirit, with one mind-&gt;2:2.</li>
+                <li>Striving side by side for the faith of the gospel-&gt;4:3.</li>
+              </ol></li>
+              <li>You are not frightened by your opponents (v28).</li>
+              <li>Persevering in the faith without fear of opposition is a sign
+              <ol>
+                <li>Of their destruction.</li>
+                <li>Of your salvation (from God).</li>
+              </ol></li>
+            </ol></li>
+            <li>We are granted/gifted to do so for the sake of Christ (v29-20).
+            <ol>
+              <li>We not only believe in him via the gift of faith.</li>
+              <li>We also suffer for his sake via the honor of striving together.
+              <ol>
+                <li>Suffering occurs as we stand firm and strive together.</li>
+                <li>Engaged in the same conflict (or race, Heb 12:1) as Paul.</li>
+              </ol></li>
+            </ol></li>
+          </ol></li>
+          <li>Complete my <strong>joy</strong> by being of the same mind (2:1-4).
+          <ol>
+            <li>If any of this applies, unity is not optional: (v1)
+            <ol>
+              <li>If Christ has ever encouraged or comforted you.</li>
+              <li>If God has ever consoled you with his love.</li>
+              <li>If the Spirit has ever indwelled you (participation = fellowship).</li>
+              <li>If you’ve ever experienced his affections or compassions. </li>
+            </ol></li>
+            <li>What does unity within the church look like? (v2-4) (also Eph 4:3)
+            <ol>
+              <li>Having the same love and thinking the one thing (v2).</li>
+              <li>Not acting from selfish ambition or conceit (v3).</li>
+              <li>Humbly considering others’ interests more than your own (v4).</li>
+            </ol></li>
+          </ol></li>
+          <li>Have Jesus’ mindset amongst yourselves (v2:5-11).
+          <ol>
+            <li> “Have this mind” is literally a command to “think this way”.</li>
+            <li>Think the same way Jesus thought as he became man and saved us.
+            <ol>
+              <li>Though fully God he did not play the “God card” as man (v6,7).
+              <ol>
+                <li>He did for us what Paul asks of us in v3-4.</li>
+                <li>“Count” in v6 is the same as “count” in v3.</li>
+              </ol></li>
+              <li>He humbled himself to the point of death on a cross (v8).
+              <ol>
+                <li>He willingly suffered death for us.</li>
+                <li>“Humbled” in v8 is the verb form of humility in v3.</li>
+              </ol></li>
+              <li>Clearly Jesus was counting others as more significant-&gt;v3.</li>
+              <li>Clearly Jesus was looking more to the interests of others-&gt;v4.</li>
+            </ol></li>
+            <li>Therefore, God highly exalted him (v9-11).
+            <ol>
+              <li>He didn’t suffer for suffering’s sake.</li>
+              <li>There was an eternal reward for his obedience-&gt;Heb 12:2.</li>
+            </ol></li>
+          </ol></li>
+          <li>Carry forward your own salvation with fear and trembling (v2:12-13).
+          <ol>
+            <li>The Philippians’ work (v12)
+            <ol>
+              <li>Like Jesus in 2:8, they too have always obeyed.</li>
+              <li>Like Paul in 1:19, they too have the gift of salvation -&gt;1:28.</li>
+              <li>They must work out, or “carry forward” their salvation through suffering circumstances -&gt;1:29.</li>
+              <li>“With fear and trembling” implies a dependance upon the Lord.
+              <ol>
+                <li>They fear failing to trust God in trying circumstances.</li>
+                <li>They fear what will happen if they fail to persevere.</li>
+              </ol></li>
+            </ol></li>
+            <li>God’s work (v13)
+            <ol>
+              <li>God initiated the work in 1:6 and continues to work even now. </li>
+              <li>God does it for his good pleasure. It brings him joy! </li>
+            </ol></li>
+          </ol></li>
+        </ol>
+        <p><strong>Conclusion</strong></p>
+        <ol>
+          <li>God took great joy in exulting in Christ as a result of his obedience (2:9-11).</li>
+          <li>Paul took great joy in the Philippians ongoing and future obedience (2:2). </li>
+          <li>God takes great joy in us as we persevere together in obedience (2:13).</li>
+        </ol>
+        <h1><a id="_Toc248079918"></a>Week 4- (Philippians 2:14-30) Rejoicing with those who Rejoice</h1>
+        <p><strong><sup>18</sup>Likewise you also should be glad and rejoice with me. </strong></p>
+        <p><strong>Paul’s first command to rejoice (2:14-18)</strong></p>
+        <ol>
+          <li>Follows his command to work out your own salvation (v12-13).
+          <ol>
+            <li>Alternate translation: “Carry forward your own salvation”. </li>
+            <li>Which God works in us for his good pleasure.</li>
+          </ol></li>
+          <li>In what manner shall the work of carrying forward our salvation be done?
+          <ol>
+            <li>What not to do-&gt;the negative command (v14)
+            <ol>
+              <li>Do not grumble or dispute. 
+              <ol>
+                <li>Grumbling is literally behind-the-scenes murmuring.</li>
+                <li>Disputing is with fellow believers in view -&gt;Rom 14:1.</li>
+              </ol></li>
+              <li>“Crooked and twisted generation” of v15 recalls Dt 32:5.
+              <ol>
+                <li>Don’t be like the grumbling children of Israel.</li>
+                <li>Whom God described as blemished and foolish.</li>
+              </ol></li>
+              <li>Not conducive to the unity commanded in 2:1-4.</li>
+            </ol></li>
+            <li>What to do-&gt;the positive command (v18)
+            <ol>
+              <li><strong>Be glad</strong> and <strong>rejoice together with </strong>me.</li>
+              <li>The antidote to grumbling and disputing.</li>
+              <li>Promotes unity and the same mindedness of 2:1-4.</li>
+            </ol></li>
+          </ol></li>
+          <li>The end result of rejoicing as you carry forward your salvation (v15-17).
+          <ol>
+            <li>Blamelessness and Innocence (v15) 
+            <ol>
+              <li>Recalls Paul’s prayer to “be pure and blameless” in 1:10.</li>
+              <li>“Children of God without blemish”, also recalls Dt 32:5.</li>
+            </ol></li>
+            <li>Shining as lights in the world-&gt;recalls Matt 5:14.</li>
+            <li>Holding fast to the word of life (the gospel)-&gt;1 John 1:1.</li>
+            <li>Fulfilled joy both now and in the future (v16-17).
+            <ol>
+              <li>Paul will be proud of our completed work in the day of Christ.</li>
+              <li>Notice Paul chooses to rejoice with the Philippians now.</li>
+              <li>And commands them to join him in rejoicing (v18).</li>
+            </ol></li>
+          </ol></li>
+        </ol>
+        <p> <strong>Paul sends two emissaries of joy (2:19-30)</strong></p>
+        <ol>
+          <li>Paul will soon send Timothy (v19-24).
+          <ol>
+            <li>His reason: to be <strong>cheered</strong> by further news of the Philippians (v19). </li>
+            <li>Timothy’s character and motive mirrors Paul’s (v20-22).
+            <ol>
+              <li>“I have no one likeminded” (CSV).
+              <ol>
+                <li>Only use of this word “one minded” in the NT.</li>
+                <li>Recalls the “one mind” commanded in 1:27 and 2:2.</li>
+              </ol></li>
+              <li>He will be genuinely concerned for your welfare.
+              <ol>
+                <li>Recalls the “counting others more significant” of 2:3.</li>
+                <li>“Concerned” is translated “anxious” in 4:5.</li>
+              </ol></li>
+              <li>He seeks the interests of others above his own-&gt;2:4.</li>
+              <li>He’s served side by side with Paul in the gospel.
+              <ol>
+                <li>The Philippians know this-&gt;Acts 16.</li>
+                <li>Recalls the Philippians’ own gospel partnership in 1:5,7.</li>
+              </ol></li>
+            </ol></li>
+          </ol></li>
+          <li>Paul has sent Epaphroditus as carrier of this letter (v25-30).
+          <ol>
+            <li>Who is Epaphroditus?
+            <ol>
+              <li>The Philippian’s messenger and minister to his need (v25).</li>
+              <li>He brought the Philippians’ gifts and supplies to Paul -&gt;4:18.</li>
+            </ol></li>
+            <li>He longs to return but is distressed at what they’ve heard (v26).
+            <ol>
+              <li>What distressed him is a mystery.</li>
+              <li>But it can be inferred from context that he fears they may not think well of him for his near failure to deliver their gift. </li>
+            </ol></li>
+            <li>Paul’s commendation of Epaphroditus-&gt;evidence of grace. 
+            <ol>
+              <li>He calls him brother, fellow worker and fellow soldier (v25).</li>
+              <li>He risked his life for the work of Christ (v30).</li>
+            </ol></li>
+            <li>Paul commands two things of the Philippians (v28-29).
+            <ol>
+              <li>Receive him with <strong>joy </strong>(and<strong> rejoice </strong>at seeing him again).</li>
+              <li>Honor such men (hold such men in high esteem).</li>
+            </ol></li>
+          </ol></li>
+        </ol>
+        <p><strong>Conclusion</strong></p>
+        <ol>
+          <li>Grumbling and disputing amongst yourselves weakens unity/sows discord.</li>
+          <li>Rejoicing in evidence of God’s grace amongst yourselves strengthens unity.</li>
+        </ol>
+        <h1><a id="_Toc248079919"></a>Week 5- (Philippians 3:1-21) Rejoice in the Lord our Prize</h1>
+        <p><strong><sup>1</sup>Finally, my brothers, rejoice in the Lord. </strong></p>
+        <p><strong>Rejoice in the Lord, Paul’s way (3:1-14)</strong></p>
+        <ol>
+          <li>Rejoice in the Lord, finally (v1a).
+          <ol>
+            <li>“Finally” has alternate translations:
+            <ol>
+              <li>Henceforth, or from now on-&gt;never stop doing this,</li>
+              <li>Beyond or in addition to the previous commands. </li>
+            </ol></li>
+            <li>This “rejoice” differs from the previous rejoice of 2:18.
+            <ol>
+              <li>The rejoice of 2:18 is a command to rejoice with other brothers. over evidence of grace and God’s work in their lives.</li>
+              <li>The rejoice of 3:1 is a command to be glad in the Lord.</li>
+            </ol></li>
+          </ol></li>
+          <li>How does Paul rejoice in the Lord? (v1b-14)
+          <ol>
+            <li>Recall lessons from Paul’s previous writings (v1b-3).
+            <ol>
+              <li>Look out for the circumcizers/Judaizers -&gt;Gal 5:2-6,
+              <ol>
+                <li>Who put confidence (and rejoice) in the flesh.</li>
+                <li>Who are dogs, evil doers, flesh mutilators. </li>
+              </ol></li>
+              <li>We are the (true) circumcision-&gt;Rom 2:28-29,
+              <ol>
+                <li>Who put no confidence in the flesh.</li>
+                <li>Who worship, glorify (and rejoice) in the Lord.</li>
+              </ol></li>
+            </ol></li>
+            <li>Recall Paul’s credentials in the flesh (v4-6).
+            <ol>
+              <li>More Jewish than the Judaizers.</li>
+              <li>More zealous and “righteous” than they.</li>
+            </ol></li>
+            <li>Consider how Paul thinks about (<em>counts</em>) his credentials (v7-8).
+            <ol>
+              <li>Whatever was a gain he <em>counts</em> as loss (a disadvantage).</li>
+              <li>Indeed, he <em>counts</em> everything loss compared to knowing Christ.</li>
+              <li>He <em>counts</em> all things forfeited as dung. </li>
+            </ol></li>
+            <li>Consider what motivates Paul to think this way (v8-11).
+            <ol>
+              <li>The surpassing worth of knowing Christ his Lord (v8).</li>
+              <li>That he may gain Christ (v8).</li>
+              <li>That he may be found in Christ (v9), which entails:
+              <ol>
+                <li>Experiencing the power of his resurrection (v10).</li>
+                <li>Sharing his sufferings, like him in his death (v10).</li>
+                <li>Attaining his own resurrection from the dead (v11).</li>
+              </ol></li>
+            </ol></li>
+            <li>What does Paul do about it? (v12-14)
+            <ol>
+              <li>He presses on to make it his own.</li>
+              <li>He forgets what lies behind and strains forward. </li>
+              <li>He presses toward the goal for the prize.</li>
+            </ol></li>
+          </ol></li>
+        </ol>
+        <p> <strong>Imitate Paul’s Example (3:15-21)</strong></p>
+        <ol>
+          <li>Think the way Paul does (v15-16).
+          <ol>
+            <li>Recalls the command to think like Jesus does in 2:5. </li>
+            <li>This command is specific to “those who are mature”.
+            <ol>
+              <li>Paul acknowledges that all are not mature enough to do so.</li>
+              <li>He trusts that those who can’t, will become someone who can.
+              <ol>
+                <li>God will reveal it to you, when you are ready.</li>
+                <li>In the meantime, hold true to what you’ve attained.</li>
+              </ol></li>
+            </ol></li>
+          </ol></li>
+          <li>Imitate Paul and those who walk like him (v17-21).
+          <ol>
+            <li>Become an imitator of Paul (v17a).</li>
+            <li>Closely watch those who walk according to our example (v17b).</li>
+            <li>Don’t walk with minds set on earthly things-&gt;destruction (v18-19). </li>
+            <li>Walk worthy of your citizenship (v20-21),
+            <ol>
+              <li>Recalls 1<sup>st</sup> command of 1:27-&gt; “Conduct your affairs”.</li>
+              <li>Awaiting our Savior and a glorious body like Paul in 3:8-12.</li>
+            </ol></li>
+          </ol></li>
+        </ol>
+        <p><strong>Conclusion</strong></p>
+        <ol>
+          <li>Imitate Paul’s pressing on to be found in Christ above all else. </li>
+          <li>Paul is able to rejoice in Christ his ultimate prize as he strains forward.</li>
+          <li>The Lord will reveal this to us and enable us to do the same as we carry forward our own salvation and make Christ our own every step of the way. </li>
+        </ol>
+        <h1><a id="_Toc248079920"></a>Week 6- (Philippians 4:1-23) Rejoice in the Lord Always</h1>
+        <p><strong><sup>4</sup>Rejoice in the Lord always; again I will say rejoice. </strong></p>
+        <p><strong>Stand firm by rejoicing (4:1-9)</strong></p>
+        <ol>
+          <li>Stand firm in the Lord (v1).
+          <ol>
+            <li>Recalls a phrase within the 1<sup>st</sup> command of 1:27:
+            <ol>
+              <li>Conduct your affairs worthy of the gospel,</li>
+              <li>“That I may hear of you that you are standing firm”.</li>
+            </ol></li>
+            <li>Notice all the terms of endearment in this verse:
+            <ol>
+              <li>My brothers… my beloved-&gt;recalls 2:12,</li>
+              <li>Whom I love and long for-&gt;recalls 1:8.</li>
+              <li>My <strong>joy</strong> and crown-&gt;recalls 2:16-17.</li>
+            </ol></li>
+          </ol></li>
+          <li>Help two ladies agree in the Lord (v2-3).
+          <ol>
+            <li>I entreat both ladies “to think the same” in the Lord (v2).
+            <ol>
+              <li>Recalls 2:2-&gt; Complete my joy by thinking the same.</li>
+              <li>Recalls 2:5 -&gt;Think the same way Christ did in 2:5. </li>
+            </ol></li>
+            <li>Help these women agree (v3).
+            <ol>
+              <li>Other overseers and deacons are called to help-&gt;1:1.</li>
+              <li>“Help” here is active vigorous help. Make it happen! </li>
+            </ol></li>
+            <li>The ladies have labored side by side with Paul, as in 1:27.</li>
+            <li>Resolving this conflict was likely the primary reason Paul wrote this.</li>
+          </ol></li>
+          <li>Do so by <strong>rejoicing</strong>…always <strong>rejoicing</strong> (v4-9)
+          <ol>
+            <li>The rejoice command of 3:1 is repeated twice (v4).
+            <ol>
+              <li>Rejoicing will solve the conflict of 4:2-3.</li>
+              <li>But we must continuously struggle to rejoice. It takes effort.</li>
+            </ol></li>
+            <li>How to rejoice always, a series of practical commands: (v5-9)
+            <ol>
+              <li>Forebear with everyone (v5),
+              <ol>
+                <li>Means to overlook minor offences and annoyances.</li>
+                <li>Contextually fits better than “be reasonable”.</li>
+                <li>God will make it right, if need be, because he is at hand!</li>
+              </ol></li>
+              <li>Do not be unduly concerned with anything (v6a),
+              <ol>
+                <li>Because the Lord is at hand and will take care of it.</li>
+                <li>Timothy has good concern in 2:20 (same word).</li>
+              </ol></li>
+              <li>Make known your requests to the Lord (v6b-7).
+              <ol>
+                <li>Supplication means urgent request for help.</li>
+                <li>Do so through prayer with thanksgiving (rejoicing).</li>
+                <li>For his peace will guard your hearts and mind.</li>
+                <li>Peace that surpasses all understanding.</li>
+              </ol></li>
+              <li>Think on these things to rejoice rather than dispute (v8).
+              <ol>
+                <li>Whatever is true, honorable, just, pure, lovely, commendable, excellent, worthy of praise.</li>
+                <li>Or look for evidence of God’s grace in one another.</li>
+              </ol></li>
+              <li>Imitate the way Paul does it-&gt;3:17 (v9).</li>
+            </ol></li>
+          </ol></li>
+        </ol>
+        <p> <strong>Paul closes out the letter with thanksgiving (4:10-23)</strong></p>
+        <ol>
+          <li>Paul <strong>rejoiced</strong> in the Lord greatly for the Philippians’ thoughts (v10).
+          <ol>
+            <li>Concern in this verse is the same verb as think in 2:2, 2:5, 4:2. </li>
+            <li>He rejoices that their thoughts are toward him, and one with him.</li>
+          </ol></li>
+          <li>Paul’s secret to rejoicing in every circumstance-&gt;Be content (v11-13).
+          <ol>
+            <li>Contentment is something he has learned-&gt;recalls 3:15.</li>
+            <li>It’s God who strengthens him regardless of circumstance.</li>
+          </ol></li>
+          <li>Paul restates his gratefulness for their partnership and gift (v14-19).
+          <ol>
+            <li>The partnership of 4:14-16 recalls 1:5 and 1:7.</li>
+            <li>He is more grateful for their heart in the gift than the gift itself (v17).</li>
+            <li>God has fully supplied Paul thru Epaphroditus-&gt;pleasing to him (v18).</li>
+            <li>God will fully supply you as well (v19).</li>
+          </ol></li>
+          <li>Paul glorifies God, extends greetings, and prays for further grace (v20-23)</li>
+        </ol>
+        <p><strong>Conclusion</strong></p>
+        <ol>
+          <li>Make every effort to rejoice in the Lord regardless of circumstance.</li>
+          <li>Think on God’s nearness and his goodness when tempted to do otherwise. </li>
+        </ol>
+        <h1><a id="_Toc248079921"></a>Appendix- Definitions and Further Reading</h1>
+        <p><strong>Definition of the noun “Joy”</strong></p>
+        <ol>
+          <li>Joy-as defined on Dictionary.com:
+          <ol>
+            <li>The emotion of great delight caused by something exceptionally good or satisfying; keen pleasure; elation.</li>
+            <li>The source or cause of keen pleasure or delight; something or someone greatly value or appreciated.</li>
+          </ol></li>
+          <li>Greek (χαρά):
+          <ol>
+            <li>Same definitions as above.</li>
+            <li>Occurs 5 times in Philippians (1:4, 25, 2:2,29, 4:1).</li>
+          </ol></li>
+        </ol>
+        <p><strong>Definition of the verbs “Rejoice” or “Be Glad”</strong></p>
+        <ol>
+          <li>Rejoice-as defined on Dictionary.com-to be glad or take delight.</li>
+          <li>Greek (χαίρω): 
+          <ol>
+            <li>To be in a state of happiness and well being.</li>
+            <li>Occurs 9 times in Philippians (1:18(x2), 2:17,18,28, 3:1, 4:4(x2), 4:10).</li>
+          </ol></li>
+          <li>Greek (συγχαίρω):
+          <ol>
+            <li>To experience joy together with someone.</li>
+            <li>Occurs 2 times in Philippians (2:17,18).</li>
+          </ol></li>
+        </ol>
+        <hr class="phil-notes-rule" />
+        <p><strong>For Further Reading</strong>:</p>
+        <p>Carson, D.A., Praying with Paul, A Call to Spiritual Reformation, 2nd Edition, Grand Rapids, MI: Baker Academic, 2014.</p>
+        <p>Eadie, John. A Commentary on the Greek Text of Paul’s Letter to the Philippians. Birmingham, AL: Solid Ground Christian Books, 1858.</p>
+        </div>
+        <div class="phil-notes-end">
+          <a class="transcript-back" href="/classes">&larr; All classes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Center Church home">
+          <img class="brand-logo" src="/logo.png" alt="Center Church" />
+        </a>
+        <p>Center Church's goal is to help people remain fixed on Jesus in all areas of life. Wherever you are on your spiritual journey, you are welcome to join us.</p>
+      </div>
+      <div>
+        <h4>Learn More</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/beliefs">Beliefs</a></li>
+          <li><a href="/leadership">Leadership</a></li>
+          <li><a href="/connect">Get Connected</a></li>
+          <li><a href="/sermons">Sermons</a></li>
+          <li><a href="/classes">Classes</a></li>
+              <li><a href="/podcast">Fixed on Jesus Podcast</a></li>
+          <li><a href="/visit">Visit</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Helpful Information</h4>
+        <ul>
+          <li><a href="mailto:info@centergilbert.com">info@centergilbert.com</a></li>
+          <li><a href="https://goo.gl/maps/6uehhrAmFvuPCn38A">1280 N. Cooper Rd, Gilbert, AZ 85233</a></li>
+          <li><a href="https://centerchurchgilbert.churchcenter.com/home">Church Center App</a></li>
+          <li><a href="https://www.facebook.com/centergilbert">Facebook</a></li>
+          <li><a href="https://instagram.com/centergilbert_">Instagram</a></li>
+          <li><a href="https://podcasts.apple.com/us/podcast/center-church-gilbert-sermons/id1667134073">Apple Podcasts</a></li>
+          <li><a href="https://open.spotify.com/show/4bPRAwHcRw08NO9uQWWtty">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Center Church. All Rights Reserved.</span>
+      <span>Sundays · 10:00 AM · Gilbert, Arizona</span>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=9"></script>
+</body>
+</html>

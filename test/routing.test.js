@@ -12,7 +12,15 @@ function rss(title, itemsXml) {
 
 const SERMON_RSS = rss("Sermons", `
 <item><title>Acts 19:1-20</title><guid>https://example.com/ep1</guid><pubDate>Sun, 09 Nov 2025 17:00:00 GMT</pubDate><enclosure url="${TRACKING}" type="audio/mpeg"/><itunes:image href="https://example.com/art1.jpg"/><description><![CDATA[Speaker: Rich Richardson<br>Paul in Ephesus.]]></description></item>
-<item><title>Acts 20:13-38</title><guid>https://example.com/ep2</guid><pubDate>Sun, 02 Nov 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/ep2.mp3" type="audio/mpeg"/><itunes:image href="https://example.com/art2.jpg"/><description><![CDATA[Speaker: Frank Lundy<br>Paul's farewell.]]></description></item>`);
+<item><title>Acts 20:13-38</title><guid>https://example.com/ep2</guid><pubDate>Sun, 02 Nov 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/ep2.mp3" type="audio/mpeg"/><itunes:image href="https://example.com/art2.jpg"/><description><![CDATA[Speaker: Frank Lundy<br>Paul's farewell.]]></description></item>
+<item><title>Sunday School Class: Psalms 131-134</title><guid>https://example.com/class1</guid><pubDate>Sun, 18 May 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/class1.mp3" type="audio/mpeg"/><itunes:image href="https://example.com/art3.jpg"/><description><![CDATA[Speaker: Jim Hubek<br>Psalms 131-134 class.]]></description></item>
+<item><title>Core Studies: Ruth (Week 1)</title><guid>https://example.com/class2</guid><pubDate>Sun, 11 May 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/class2.mp3" type="audio/mpeg"/><itunes:image href="https://example.com/art4.jpg"/><description><![CDATA[A study of Ruth.]]></description></item>
+<item><title>Core Study: Hebrews 8 &amp; 9a</title><guid>https://example.com/class3</guid><pubDate>Sun, 04 May 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/class3.mp3" type="audio/mpeg"/><description><![CDATA[Hebrews 8 and 9a.]]></description></item>`);
+
+const CLASS_RSS = rss("Center Church | Classes", `
+<item><title>Sunday School Class: Psalms 131-134</title><guid>https://example.com/class1</guid><pubDate>Sun, 18 May 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/classes-ep1.mp3" type="audio/mpeg"/><itunes:image href="https://example.com/art3.jpg"/><description><![CDATA[Speaker: Jim Hubek<br>Psalms 131-134 class.]]></description></item>
+<item><title>Core Studies: Ruth (Week 1)</title><guid>https://example.com/class2</guid><pubDate>Sun, 11 May 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/classes-ep2.mp3" type="audio/mpeg"/><itunes:image href="https://example.com/art4.jpg"/><description><![CDATA[A study of Ruth.]]></description></item>
+<item><title>Core Study: Hebrews 8 &amp; 9a</title><guid>https://example.com/class3</guid><pubDate>Sun, 04 May 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/classes-ep3.mp3" type="audio/mpeg"/><description><![CDATA[Hebrews 8 and 9a.]]></description></item>`);
 
 const PODCAST_RSS = rss("Podcast", `
 <item><title>Hello World Episode</title><guid>https://example.com/pod1</guid><pubDate>Sun, 09 Nov 2025 17:00:00 GMT</pubDate><enclosure url="https://example.com/pod1.mp3" type="audio/mpeg"/><description>Just chatting.</description></item>`);
@@ -62,6 +70,7 @@ beforeEach(() => {
   globalThis.fetch = async (input) => {
     const u = String(input instanceof Request ? input.url : input);
     if (u === SERMON_FEED_URL) return new Response(SERMON_RSS, { status: 200 });
+    if (u === CLASS_FEED_URL) return new Response(CLASS_RSS, { status: 200 });
     if (u === PODCAST_FEED_URL) return new Response(PODCAST_RSS, { status: 200 });
     if (u.includes("planningcenteronline.com")) {
       if (pcoPayload)
@@ -95,6 +104,61 @@ describe("routing", () => {
     assert.equal(body.total, 1);
     assert.equal(body.items[0].title, "Acts 19:1-20");
     assert.equal(body.items[0].guid, "https://example.com/ep1");
+  });
+
+  it("GET /api/classes/search returns only class items", async () => {
+    const res = await worker.fetch(
+      new Request("https://centergilbert.com/api/classes/search"),
+      makeEnv(),
+      {}
+    );
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.total, 3);
+    assert.deepEqual(
+      body.items.map((it) => it.title).sort(),
+      ["Core Studies: Ruth (Week 1)", "Core Study: Hebrews 8 & 9a", "Sunday School Class: Psalms 131-134"]
+    );
+    assert.ok(
+      body.facets.speakers.some((s) => s.name === "Jim Hubek"),
+      "expected facets.speakers to include Jim Hubek: " + JSON.stringify(body.facets.speakers)
+    );
+    const psalms = body.items.find((it) => it.title === "Sunday School Class: Psalms 131-134");
+    assert.equal(psalms.audio, "https://example.com/classes-ep1.mp3");
+  });
+
+  it("GET /api/classes/search?q=ruth returns only the Core Studies item", async () => {
+    const res = await worker.fetch(
+      new Request("https://centergilbert.com/api/classes/search?q=ruth"),
+      makeEnv(),
+      {}
+    );
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.total, 1);
+    assert.equal(body.items[0].title, "Core Studies: Ruth (Week 1)");
+  });
+
+  it("GET /api/sermons/search?q=psalms excludes classes and their facets", async () => {
+    const res = await worker.fetch(
+      new Request("https://centergilbert.com/api/sermons/search?q=psalms"),
+      makeEnv(),
+      {}
+    );
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.total, 0);
+    assert.ok(
+      !body.facets.series.some((s) => s.name === "Sunday School Class"),
+      "expected sermon facets.series to exclude Sunday School Class: " + JSON.stringify(body.facets.series)
+    );
+  });
+
+  it("GET /api/sermons excludes classes from total", async () => {
+    const res = await worker.fetch(new Request("https://centergilbert.com/api/sermons"), makeEnv(), {});
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.total, 2);
   });
 
   it("GET /api/podcast returns 200", async () => {

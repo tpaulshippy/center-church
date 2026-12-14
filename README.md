@@ -18,7 +18,7 @@ Redesigned website for **Center Church** (centergilbert.com), Gilbert, AZ.
 ## Project layout
 
 ```
-public/          static site (index, about, beliefs, leadership, connect, visit, sermons, contact)
+public/          static site (index, about, beliefs, leadership, connect, visit, sermons, classes, contact)
 worker.js        Cloudflare Worker — serves static assets + custom 404 page
 wrangler.jsonc   Worker config (assets dir; env.staging route for staging)
 .github/         GitHub Actions: deploy to prod on push to main, staging previews on PRs
