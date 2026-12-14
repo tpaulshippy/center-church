@@ -149,13 +149,11 @@ h1, h2, h3, .display {
 }
 /* Pre-paint skeleton (see script.js): reserves the bar's space so hydrating
    after the async fetch shifts nothing. Hidden but laid out; min-height
-   matches the real bar's one-line height (mobile ≈ 27px, desktop ≈ 33px,
-   default ≈ 30px). Long announcements wrap to a second line on desktop after
-   hydration, so the skeleton under-reserves by at most one line instead of
-   over-reserving. */
+   matches the real bar (desktop: 0.35rem*2 padding + 0.8rem*1.35 one-line
+   text + 1px border ≈ 30px; mobile ≈ 27px). */
 .site-banner.is-loading { visibility: hidden; min-height: 30px; }
-/* Mobile/tablet: one clamped line keeps the bar compact. Desktop widens the
-   measure and allows a second line (see the 901px query below). */
+/* Single clamped line at every width; desktop just lets it run wider (see the
+   901px query below), so the bar height never changes with text length. */
 .site-banner-text {
   min-width: 0;
   max-width: 62ch;
@@ -167,8 +165,7 @@ h1, h2, h3, .display {
   width: 1.25rem; height: 1.25rem; border-radius: 50%;
   object-fit: cover; flex: none;
 }
-/* Whole bar is the link: full-width tap target, white on clay. One line on
-   mobile, up to two on desktop.
+/* Whole bar is the link: full-width tap target, single line, white on clay.
    No-link state renders the same bar as a <span> (same class, no pointer). */
 .site-banner-link {
   display: flex; align-items: center; justify-content: center;
@@ -207,22 +204,11 @@ span.site-banner-link { cursor: default; }
   .site-banner.is-loading { min-height: 27px; }
   .site-banner-link { gap: 0.4rem 0.6rem; }
 }
-/* Desktop has the horizontal room, so show far more of the announcement:
-   a wider measure and up to two centered lines instead of truncating
-   mid-sentence at 62ch. Line-clamp keeps pathological text bounded. */
+/* Desktop has far more horizontal room, so the single line may run the full
+   bar width before it ellipsizes rather than capping at 62ch. Still one line:
+   the bar keeps a fixed height for the sticky header offset. */
 @media (min-width: 901px) {
-  .site-banner { padding: 0.45rem 3rem 0.45rem 1.25rem; }
-  .site-banner.is-loading { min-height: 33px; }
-  .site-banner-text {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    max-width: min(96ch, 100%);
-    white-space: normal;
-    overflow-wrap: break-word;
-    text-overflow: clip;
-  }
+  .site-banner-text { max-width: 100%; }
 }
 
 /* ---------- header ---------- */
