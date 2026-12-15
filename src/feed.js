@@ -90,11 +90,15 @@ export async function getFeed(request, ctx, feedUrl, cachePath) {
     const data = await cached.json();
     if (data && data.items && data.items.length) return data;
   }
-  // Anchor sends s-maxage≈1 week on the RSS, so without an explicit
-  // subrequest TTL a colo can hand back a week-old feed and edits made in
-  // Spotify for Creators (dates, descriptions) never show up. Pin the
-  // upstream cache to our own TTL so the parsed feed refreshes like the API.
-  const rssRes = await fetch(feedUrl, {
+  // Anchor sends s-maxage≈1 week on the RSS, so a colo can hand back a
+  // week-old feed and edits made in Spotify for Creators (dates,
+  // descriptions, new episodes) never show up. Put the fetch in a
+  // SERMON_API_TTL-second cache bucket so the upstream URL itself rolls
+  // over every TTL, and pin the subrequest TTL to match. Freshness then
+  // depends only on our own TTL, never on a stale colo copy.
+  const bucket = Math.floor(Date.now() / (SERMON_API_TTL * 1000));
+  const bust = (feedUrl.includes("?") ? "&" : "?") + "cb=" + bucket;
+  const rssRes = await fetch(feedUrl + bust, {
     headers: { "user-agent": "CenterChurchSite/1.0 (+https://centergilbert.com)" },
     cf: { cacheTtl: SERMON_API_TTL, cacheEverything: true },
   });

@@ -69,9 +69,12 @@ beforeEach(() => {
   pcoPayload = null;
   globalThis.fetch = async (input) => {
     const u = String(input instanceof Request ? input.url : input);
-    if (u === SERMON_FEED_URL) return new Response(SERMON_RSS, { status: 200 });
-    if (u === CLASS_FEED_URL) return new Response(CLASS_RSS, { status: 200 });
-    if (u === PODCAST_FEED_URL) return new Response(PODCAST_RSS, { status: 200 });
+    // getFeed appends a rotating cache-bucket query (?cb=...), so match on
+    // the feed URL regardless of its query string.
+    const base = u.split("?")[0];
+    if (base === SERMON_FEED_URL) return new Response(SERMON_RSS, { status: 200 });
+    if (base === CLASS_FEED_URL) return new Response(CLASS_RSS, { status: 200 });
+    if (base === PODCAST_FEED_URL) return new Response(PODCAST_RSS, { status: 200 });
     if (u.includes("planningcenteronline.com")) {
       if (pcoPayload)
         return new Response(JSON.stringify(pcoPayload), {
