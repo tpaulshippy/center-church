@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devoted Class Notes — Acts 2:42 — Center Church Gilbert</title>
+  <meta name="description" content="Read Jim Hubek's class notes for Center Church's four-week Sunday School series Devoted — Acts 2:42 (May–June 2026) — or download them as a PDF." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=23" />
+  <link rel="stylesheet" href="/transcript.css?v=3" />
+  <style>
+    /* Philippians class notes — long-form reading styles scoped to this
+       page only (the shared stylesheets stay untouched). Colours use the
+       theme tokens from styles.css, so the page follows light/dark. */
+    html { scroll-padding-top: 6rem; }
+    .class-notes-wrap { max-width: 46rem; }
+    .class-notes-head .transcript-desc { max-width: 42rem; }
+    .class-notes-head .btn-row { margin-top: 1.4rem; }
+
+    .class-notes { font-size: 1.06rem; line-height: 1.72; color: var(--text); }
+    .class-notes p { margin-bottom: 1rem; overflow-wrap: break-word; }
+
+    /* Printed-header logo: the image sits on white, so it is presented
+       as a small white plate in both themes (intentional in dark mode,
+       where it reads as the printed sheet's header). */
+    .class-notes p.class-notes-logo {
+      max-width: 30rem; margin: 0 auto 2.4rem; padding: 1rem 1.4rem;
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 16px 36px -24px var(--shadow);
+    }
+    .class-notes p.class-notes-logo img { width: 100%; height: auto; }
+
+    /* Contents list at the top of the notes */
+    .class-notes .class-notes-toc-title {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem;
+    }
+    .class-notes > ul:first-of-type {
+      list-style: none; padding: 0.55rem 1.4rem; margin-bottom: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    }
+    .class-notes > ul:first-of-type li { margin: 0; padding: 0.55rem 0; line-height: 1.45; }
+    .class-notes > ul:first-of-type li + li { border-top: 1px solid var(--border); }
+    .class-notes > ul:first-of-type a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .class-notes > ul:first-of-type a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Week headings: chapter breaks with room for the sticky header */
+    .class-notes h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.015em;
+      margin: 3.25rem 0 1.25rem; padding-top: 2.25rem;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 6rem;
+    }
+    .class-notes h1:first-of-type { margin-top: 2.75rem; padding-top: 0; border-top: 0; }
+    .class-notes h1 a[id] { scroll-margin-top: 6rem; }
+
+    /* Opening verse line under each week heading */
+    .class-notes > h1 + p {
+      border-left: 3px solid var(--accent-soft); padding-left: 1.1rem;
+      margin-bottom: 1.6rem; font-size: 1.08rem; line-height: 1.6;
+    }
+    /* Bold-only paragraphs are the notes' subheads (e.g. "Conclusion") */
+    .class-notes > p:has(> strong:only-child) {
+      font-family: var(--font-display); font-size: 1.18rem; font-weight: 700;
+      line-height: 1.35; letter-spacing: -0.01em;
+      margin: 1.9rem 0 0.8rem;
+    }
+    .class-notes > h1 + p:has(> strong:only-child) {
+      font-family: var(--font-body); font-size: 1.08rem; font-weight: 600; line-height: 1.6;
+      margin: 0 0 1.6rem;
+    }
+
+    /* Nested note lists */
+    .class-notes ol, .class-notes ul { margin-bottom: 1.15rem; padding-left: 1.65rem; }
+    .class-notes li { margin-bottom: 0.45rem; overflow-wrap: break-word; }
+    .class-notes li > ol, .class-notes li > ul { margin: 0.45rem 0 0.6rem; }
+
+    .class-notes hr.class-notes-rule { border: 0; border-top: 1px solid var(--border); margin: 2.25rem 0; }
+    .class-notes a:focus-visible, .class-notes-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .class-notes-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .class-notes-end .transcript-back { margin-bottom: 0; }
+
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 4.75rem; }
+      .class-notes { font-size: 1.02rem; }
+      .class-notes p.class-notes-logo { padding: 0.8rem 1rem; margin-bottom: 1.8rem; }
+      .class-notes ol, .class-notes ul { padding-left: 1.4rem; }
+      .class-notes li > ol, .class-notes li > ul { padding-left: 1.25rem; }
+      .class-notes > ul:first-of-type { padding-inline: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Center Church home">
+        <img class="brand-logo brand-logo-dark" src="/logo.png" alt="Center Church" />
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li class="has-menu">
+            <a href="/visit">New?</a>
+            <ul class="dropdown">
+              <li><a href="/visit">Plan Your Visit</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a href="/connect">Connect</a>
+            <ul class="dropdown">
+              <li><a href="/connect">Ministries</a></li>
+              <li><a href="/calendar">Church Calendar</a></li>
+              <li><a href="https://centerchurchgilbert.churchcenter.com/groups/small-groups?enrollment=open_signup%2Crequest_to_join&filter=enrollment">Find a Small Group</a></li>
+              <li><a href="https://centerchurchgilbert.churchcenter.com/registrations">Serve With Us</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a href="/about">About</a>
+            <ul class="dropdown">
+              <li><a href="/about">Our Mission</a></li>
+              <li><a href="/beliefs">Our Beliefs</a></li>
+              <li><a href="/leadership">Leadership</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a class="active" href="/sermons">Resources</a>
+            <ul class="dropdown">
+              <li><a href="/sermons">Sermons</a></li>
+              <li><a class="active" href="/classes">Classes</a></li>
+              <li><a href="/podcast">Fixed on Jesus Podcast</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="https://centerchurchgilbert.churchcenter.com/login?return=/home">Login to the App</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-dark" href="https://pushpay.com/g/centergilbert">GIVE</a>
+        <button class="hamburger" data-menu-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" data-mobile-menu>
+      <details>
+        <summary>New?</summary>
+        <a href="/visit">Plan Your Visit</a>
+        <a href="/contact">Contact Us</a>
+      </details>
+      <details>
+        <summary>Connect</summary>
+        <a href="/connect">Ministries</a>
+        <a href="/calendar">Church Calendar</a>
+        <a href="https://centerchurchgilbert.churchcenter.com/groups/small-groups?enrollment=open_signup%2Crequest_to_join&filter=enrollment">Find a Small Group</a>
+        <a href="https://centerchurchgilbert.churchcenter.com/registrations">Serve With Us</a>
+        <a href="/contact">Contact Us</a>
+      </details>
+      <details>
+        <summary>About</summary>
+        <a href="/about">Our Mission</a>
+        <a href="/beliefs">Our Beliefs</a>
+        <a href="/leadership">Leadership</a>
+      </details>
+      <details>
+        <summary>Resources</summary>
+        <a href="/sermons">Sermons</a>
+        <a href="/classes">Classes</a>
+        <a href="/podcast">Fixed on Jesus Podcast</a>
+      </details>
+      <a class="mobile-give" href="https://pushpay.com/g/centergilbert">Give</a>
+      <a class="mobile-login" href="https://centerchurchgilbert.churchcenter.com/login?return=/home">Login to the App</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container class-notes-wrap">
+        <div class="transcript-head class-notes-head">
+          <a class="transcript-back" href="/classes">&larr; All classes</a>
+          <h1 class="display-lg">Devoted &mdash; Acts 2:42</h1>
+          <p class="transcript-meta">Jim Hubek &middot; Sunday School Class &middot; May&ndash;June 2026</p>
+          <p class="transcript-desc">The notes for all four weeks of Jim Hubek&rsquo;s Sunday School series through Acts 2:42 &mdash; read them here, or download the PDF to take along.</p>
+          <div class="btn-row">
+            <a class="btn btn-dark" href="/classes/devoted-notes.pdf" download>Download PDF</a>
+            <a class="btn btn-outline" href="https://open.spotify.com/show/53WbcR9eRtqsDC18EqiSaK">Listen to the series</a>
+          </div>
+        </div>
+        <div class="transcript class-notes">
+        <p class="class-notes-logo"><img src="/classes/devoted-notes-image.jpg" alt="Center Church &mdash; Fixed on Jesus"></p>
+        <p class="class-notes-toc-title">Contents</p>
+<ul>
+          <li><a href="#_Toc248168822">Week 1) Devoted to the Apostles’ Teaching/Preaching</a></li>
+          <li><a href="#_Toc248168823">Week 2) Devoted to the Fellowship</a></li>
+          <li><a href="#_Toc248168824">Week 3) Devoted to the Breaking of Bread</a></li>
+          <li><a href="#_Toc248168825">Week 4) Devoted to the Prayers</a></li>
+          <li><a href="#_Toc248168826">Appendix- Definitions and Further Reading</a></li>
+        </ul>
+        <h1><a id="_Toc248168822"></a>Week 1) Devoted to the Apostles’ Teaching/Preaching</h1><p><strong>Acts 2:42: And they devoted themselves to the apostles’ teaching… </strong></p><p><strong>Devoted-&gt;what they did</strong></p><ol><li>Definition:<ol><li>To stick by or be close at hand, attach oneself to, wait on.</li><li>To persist in by being busily engaged in.</li><li>To hold fast to, continue in, or persevere in.</li></ol></li><li>Uses in Scripture<ol><li>Rom 12:12: be <em>constant</em> in prayer.</li><li>Col 4:2: <em>continue steadfastly</em> in prayer. </li><li>Acts 2:42: they <em>devoted themselves.</em></li><li>Acts 2:46: and every day they <em>devoted themselves</em> to meeting together in the temple (CSB) (<em>attending</em> the temple in ESV).</li></ol></li><li>Similar to the word abide (or remain) -&gt; John 15:4-10.</li><li>Application: Be devoted to gathering together like this!</li></ol><p><strong>The Apostles’ Teaching –&gt; what they heard</strong></p><ol><li>Prefaced by the article “the”.<ol><li>Not just the activity of teaching about anything-&gt;Acts 17:21.</li><li>A particular teaching with specific content, as in Acts 17:19.</li></ol></li><li>What is the “apostle’s teaching”?<ol><li>Acts 17:18-&gt; <strong>the preaching of Jesus and the resurrection.</strong></li><li>Acts 17:19-&gt; A new teaching that may sound strange to the ears.</li><li>Acts 5:28-&gt; the apostles filled Jerusalem with it and were told to stop.</li><li>John 7:16-17-&gt;It’s the same teaching Jesus taught, <ol><li>Jesus was sent to teach it, like the apostles.</li><li>Jesus spoke it not on his own authority, like the apostles.</li></ol></li></ol></li><li>Preaching the gospel of Jesus glorifies God,<ol><li>The effectiveness of and authority behind what is preached is the work of the Holy Spirit (John 16:14), not the person speaking.</li><li>Preaching is a stewardship from God to make the word of God fully known-&gt; Col 1:25.</li><li>Him we proclaim, warning everyone and teaching everyone-&gt;Col 1:28.</li></ol></li></ol><p><strong>Astonished -&gt; how they responded	</strong></p><ol><li>Awe came upon every soul-Acts 2:43.<ol><li>“Awe” can also translate as “fear”.</li><li>But this is a good fear, a fear of the Lord.</li><li>One that commands reverence and respect (or awe).</li><li>They are drawn together (Acts 2:46) not frightened away. </li></ol></li><li>They were astonished at the teaching.<ol><li>Acts 13:12- for he was astonished at the teaching of the Lord.</li><li>Compare the response to Jesus’ teaching.<ol><li>Luke 4:32- they were astonished at his teaching.</li><li>Matt 7:28- the crowds were astonished at his teaching.</li><li>Mark 1:27- What is this? A new teaching with authority!</li></ol></li><li>Astonished: filled with amazement to the point of being overwhelmed.</li><li>Notice the astonishment is at what is seen in others.<ol><li>The teaching has authority in its effect upon the crowd.</li><li>It blinds some and enlightens others-&gt;2 Cor 4:3-6.</li></ol></li></ol></li><li>Worship is the result of this astonishment!<ol><li>Savoring the glory of God is the essence of true worship-&gt;J Piper.</li><li>Think of the preacher as a worship leader, not just a teacher.</li><li>When we hear the glory of Jesus proclaimed and cherish it, <ol><li>We worship God in that moment. </li><li>And we do so as the local body of Christ-&gt;more glory!</li></ol></li></ol></li><li>Hearing the word preached also generates faith-&gt;Rom 10:14-17.</li><li>As we listen over time, we are changed degree by degree (2 Cor 3:18).</li><li>And everyone is ultimately presented mature in Christ (Col 1:28b).</li></ol><h1><a id="_Toc248168823"></a>Week 2) Devoted to the Fellowship</h1><p><strong>Acts 2:42: And they devoted themselves to… the fellowship… </strong></p><p><strong>The Fellowship –&gt; what they did</strong></p><ol><li>Prefaced by the article “the”.<ol><li>Not just fellowship in general.</li><li>A particular kind of fellowship (flowing from the apostles’ teaching).</li></ol></li><li>What is the “fellowship”?<ol><li>Greek word: κοινωνια (koinonia):<ol><li>Participation, sharing.</li><li>Close association involving mutual interests and sharing.</li><li>Attitude of good will that manifests in generosity.</li><li>Think of it as sharing life and resources with God and others.</li></ol></li><li>Uses in Scripture not translated as “fellowship” (7 of 19 times)<ol><li>“Do not neglect to do good and <strong>share what you have</strong>” (Heb 13:16).</li><li>“Because of your <strong>partnership</strong> in the gospel” (Philip 1:5).</li><li>For Macedonia and Achaia have been pleased to make some <strong>contribution</strong> for the poor. (Rom 15:26).</li><li>The cup of blessing that we bless, is it not a <strong>participation</strong> in the blood of Christ (1 Cor 10:16).</li></ol></li></ol></li><li>Fellowship with others flows from our fellowship with God-&gt;1 Jn 1:3.<ol><li>“Indeed, our <strong>fellowship</strong> is with the Father and with his Son”.</li><li>“So that you too may have <strong>fellowship</strong> with us”.</li><li>In other words, because the Father and Son have shared life and resources with us, so we too willingly share with you.</li></ol></li><li>Our fellowship with God-&gt;the source.<ol><li>It’s trinitarian.<ol><li>1 John 1:3 says it’s with the Father and his Son.</li><li>1 Cor 1:9 also says it’s with his Son, Jesus Christ.</li><li>2 Cor 13:14 and Philip 2:1 say it’s with the Holy Spirit.</li></ol></li><li>It can involve suffering, as per Philip 3:10.<ol><li>That I may know him…and <strong>share</strong> his sufferings.</li><li>As I become like him in his death.</li><li>That I may attain the resurrection from the dead.</li></ol></li></ol></li><li>Our fellowship with others:<ol><li>Is a sharing of our fellowship with God with others.</li><li>Done in “the light”.<ol><li>2 Cor 6:14: What <strong>fellowship</strong> has light with darkness?</li><li>1 Jn 1:6-7: <ol><li>If we say we have <strong>fellowship</strong> while walking in darkness, we lie and do not practice the truth.</li><li>But if we walk in light, as he is in the light, we have <strong>fellowship</strong> with one another.</li></ol></li></ol></li><li>It brings joy to the person sharing.<ol><li>Rom 15:26: They were pleased to make some <strong>contribution.</strong></li><li>1 Jn 1:4-we are writing these things so that our joy may be full.</li><li>Acts 2:44-46: They received…with glad and generous hearts.</li></ol></li><li>Proper motivation:<ol><li>Gratitude for what God has done in you.</li><li>Not as a way to earn favor from God-&gt;our temptation.</li></ol></li><li>Pray that God glorifying fellowship would abound in us.<ol><li>Philemon 6: “I pray that the <strong>sharing</strong> of your faith may become effective…</li><li>Philemon 7: For I have derived much joy and comfort from your love…because the … saints have been refreshed through you.</li></ol></li></ol></li></ol><h1><a id="_Toc248168824"></a>Week 3) Devoted to the Breaking of Bread</h1><p><strong>Acts 2:42: And they devoted themselves …to the breaking of bread… </strong></p><p><strong>The Breaking of Bread –&gt; what is it?</strong></p><ol><li>Prefaced by the article “the”.<ol><li>Not just eating in general.</li><li>A particular activity (flowing from the apostles’ teaching).</li></ol></li><li>Other occurrences in Scripture:<ol><li>Acts 2:46- Day by day…breaking bread in their homes<ol><li>They received their food with glad and generous hearts.</li><li>Context here likely explains Acts 2:42’s activity also.</li></ol></li><li>Luke 24:30,35- At Emmaus late on Resurrection Day<ol><li>“He was known to them in the breaking of the bread”.</li><li>Luke 24:35 uses exact same phrase as Acts 2:42.</li></ol></li><li>At feedings of 5000 and 4000:<ol><li>Matt 14:19 &amp; 15:36</li><li>Mark 8:6 &amp; 19</li></ol></li><li>Initiation of the Lord’s Supper:<ol><li>Matt 26:26</li><li>Mark 14:22</li><li>Luke 22:19</li><li>1 Cor 10:16 &amp; 11:24</li></ol></li><li>Paul during his journeys:<ol><li>At Troas where Eutychus fell: Acts 20:7 &amp; 11.</li><li>At sea just prior to shipwreck: Acts 27:35.</li></ol></li></ol></li><li>Generally, refers to the eating of meals together<ol><li>Sometimes includes participation in the Lord’s Supper-&gt;1 Cor 11:20.</li><li>But mostly, the Supper is not in view-&gt;Acts 2:46 and Lk 24:30-35.</li></ol></li><li>Characterized by:<ol><li>Thanksgiving-&gt;Acts 27:35, Mk 8:6,</li><li>Gladness-&gt;Acts 2:46,</li><li>Generosity-&gt;Acts 2:46,</li><li>Recognition/knowing of Jesus during mealtime-&gt;Lk 24:35. </li></ol></li></ol><p><strong>The Breaking of Bread –&gt; Enjoy it!</strong></p><ol><li>Ecclesiastes instructs us to enjoy what we eat.<ol><li>Eccl 2:24-25- joy in eating is from the hand of God.</li><li>Eccl 3:13- experiencing pleasure in eating is God’s gift.</li><li>Eccl 5:18- eating helps us find enjoyment in our toil.</li><li>Eccl 8:15- Eating and drinking joyfully is commended.</li><li>Eccl 9:7- Eating your bread with joy is commanded.</li></ol></li><li>Sharing meals can build or weaken relationships.<ol><li>Jesus ate with tax collectors and sinners:<ol><li>Matt 9:11, Mark 2:16, Luke 5:30,</li><li>Luke 7:37- with Pharisees.</li></ol></li><li>Eating with others can encourage or discourage.<ol><li>Rom 14:15-Walk in love by what and how you eat.</li><li>Rom 14:20-21 Don’t cause others to stumble by what you eat.</li></ol></li><li>Refusing to eat with a so-called brother chastens him-&gt;1 Cor 5:11.</li></ol></li><li>Conclusion<ol><li>Gather together around food.</li><li>Enjoy one another’s company as you gather.</li><li>Look for Jesus in one another as you eat together.</li></ol></li></ol><p>“He was known to them in the breaking of the bread”.</p><h1><a id="_Toc248168825"></a>Week 4) Devoted to the Prayers</h1><p><strong>Acts 2:42: And they devoted themselves to… the prayers.</strong></p><p><strong>The Prayers –&gt; what are they?</strong></p><ol><li>Prefaced by the article “the”.<ol><li>Not singular prayer or individual prayer.</li><li>Prayers of the gathered saints. </li></ol></li><li>The prayers elsewhere in the New Testament:<ol><li>Rom 15:30- Strive together with me in (the) prayers.</li><li>Col 4:12- Epaphras is struggling on your behalf in (the) prayers.</li><li>1 Tim 5:5-She…continues in…(the) prayers night and day.</li><li>1 Pt 4:7-Be sober-minded for the sake of (the) prayers.</li></ol></li><li>The house of prayer<ol><li>Mt 21:13, Mk 11:17, Lk 19:46-Jesus quotes from Isaiah 56.</li><li>Is 56:6-7:<ol><li>The foreigners who join themselves to the Lord.</li><li>I will make them joyful in my house of prayer.</li><li>For my house shall be called a house of prayer.</li></ol></li><li>Acts 3:1-they went up to the temple at the hour of prayer.</li></ol></li><li>Being devoted to prayer…other references:<ol><li>Rom 12:12- Be constant in (or devoted to) prayer.</li><li>Col 4:2-Continue steadfastly in (or be devoted to) prayer.</li></ol></li><li>The prayers of the saints in Revelation:<ol><li>Rev 5:8-the twenty-four elders holding…golden bowls of incense which are the prayers of the saints.</li><li>Rev 8:3-And another angel…was given much incense to offer with the prayers of the saints…</li><li>Rev 8:4-And the smoke of the incense with the prayers of the saints rose before God from the hand of the angel.</li></ol></li></ol><p><strong>The Prayers include Praise</strong></p><ol><li>The Lord’s prayer begins with praise. <ol><li>Mt 6:9-Pray like this…</li><li>“Our Father in heaven hallowed be your name”.</li></ol></li><li>Acts 2:42-47 ends with praise, as if it were an integral part of “the prayers”.</li><li>Psalms are songs that often mix praise with petitions.</li><li>Consider the entire Sunday liturgy outside the sermon as “the prayers”.<ol><li>The call to worship-&gt;an exhortation to enter into prayer and praise.</li><li>Each song is a corporate prayer (the lyrics are very psalm-like).</li><li>The pastoral prayer is meant to lead and instruct the church in prayer.</li><li>Consider Col 3:16-&gt;Singing psalms…with thankfulness in your hearts.</li></ol></li></ol><p><strong>The Prayers flow from the Apostle’s Teaching</strong></p><ol><li>Acts 2:42 begins with devotion to the awe-inspiring Apostle’s Teaching.</li><li>Astonishment at the preached word motivates God glorifying devotion:<ol><li>With thankfulness in their hearts for all Jesus does:<ol><li>They had all things in common (v44-45)-&gt;the fellowship.</li><li>They broke bread together day by day (v46).</li><li>They praised God together (v47)-thru the prayers.</li></ol></li><li>Each Acts 2:42 response can be done with improper motivation.<ol><li>Unbelievers can share and help those in need.</li><li>Unbelievers break bread together all the time.</li><li>Unbelievers can sing and pray to God, too.</li></ol></li><li>But only those who do so with gratefulness in their hearts for what Jesus has done are doing them in a way that glorifies God.</li></ol></li><li>Revival is the end result:<ol><li>The Lord saved and added to their number day by day (v47).</li><li>True revival always looks like Acts 2:42-47-&gt;daily devotion.</li></ol></li></ol><h1><a id="_Toc248168826"></a>Appendix- Definitions and Further Reading:</h1><p><strong>Devoted defined:</strong></p><ol><li>To stick by or be close at hand, attach oneself to, wait on.</li><li>To persist in by being busily engaged in.</li><li>To hold fast to, continue in, or persevere in.</li></ol><p><strong>Fellowship defined: </strong>(Greek word: κοινωνια (koinonia))</p><ol><li>Participation, sharing.</li><li>Close association involving mutual interests and sharing.</li><li>Attitude of good will that manifests in generosity.</li><li>Think of it as sharing life and resources with God and others.</li></ol><p><strong>___________________________________________________________________________</strong></p><p><strong>Further Reading:</strong></p><p>Ortlund, Ray, Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment, Wheaton, IL: Crossway, 2026.</p><p>Piper, John, Expository Exultation: Christian Preaching as Worship, Wheaton, IL:  Crossway, 2018.</p><p>Whitney, Donald S., Spiritual Disciplines Within the Church, Chicago: Moody Publishers, 1996.</p>
+        </div>
+        <div class="class-notes-end">
+          <a class="transcript-back" href="/classes">&larr; All classes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Center Church home">
+          <img class="brand-logo" src="/logo.png" alt="Center Church" />
+        </a>
+        <p>Center Church's goal is to help people remain fixed on Jesus in all areas of life. Wherever you are on your spiritual journey, you are welcome to join us.</p>
+      </div>
+      <div>
+        <h4>Learn More</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/beliefs">Beliefs</a></li>
+          <li><a href="/leadership">Leadership</a></li>
+          <li><a href="/connect">Get Connected</a></li>
+          <li><a href="/sermons">Sermons</a></li>
+          <li><a href="/classes">Classes</a></li>
+              <li><a href="/podcast">Fixed on Jesus Podcast</a></li>
+          <li><a href="/visit">Visit</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Helpful Information</h4>
+        <ul>
+          <li><a href="mailto:info@centergilbert.com">info@centergilbert.com</a></li>
+          <li><a href="https://goo.gl/maps/6uehhrAmFvuPCn38A">1280 N. Cooper Rd, Gilbert, AZ 85233</a></li>
+          <li><a href="https://centerchurchgilbert.churchcenter.com/home">Church Center App</a></li>
+          <li><a href="https://www.facebook.com/centergilbert">Facebook</a></li>
+          <li><a href="https://instagram.com/centergilbert_">Instagram</a></li>
+          <li><a href="https://podcasts.apple.com/us/podcast/center-church-gilbert-sermons/id1667134073">Apple Podcasts</a></li>
+          <li><a href="https://open.spotify.com/show/4bPRAwHcRw08NO9uQWWtty">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Center Church. All Rights Reserved.</span>
+      <span>Sundays · 10:00 AM · Gilbert, Arizona</span>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=9"></script>
+</body>
+</html>

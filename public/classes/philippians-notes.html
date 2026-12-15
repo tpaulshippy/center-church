@@ -19,81 +19,81 @@
        page only (the shared stylesheets stay untouched). Colours use the
        theme tokens from styles.css, so the page follows light/dark. */
     html { scroll-padding-top: 6rem; }
-    .phil-notes-wrap { max-width: 46rem; }
-    .phil-notes-head .transcript-desc { max-width: 42rem; }
-    .phil-notes-head .btn-row { margin-top: 1.4rem; }
+    .class-notes-wrap { max-width: 46rem; }
+    .class-notes-head .transcript-desc { max-width: 42rem; }
+    .class-notes-head .btn-row { margin-top: 1.4rem; }
 
-    .phil-notes { font-size: 1.06rem; line-height: 1.72; color: var(--text); }
-    .phil-notes p { margin-bottom: 1rem; overflow-wrap: break-word; }
+    .class-notes { font-size: 1.06rem; line-height: 1.72; color: var(--text); }
+    .class-notes p { margin-bottom: 1rem; overflow-wrap: break-word; }
 
     /* Printed-header logo: the image sits on white, so it is presented
        as a small white plate in both themes (intentional in dark mode,
        where it reads as the printed sheet's header). */
-    .phil-notes p.phil-notes-logo {
+    .class-notes p.class-notes-logo {
       max-width: 30rem; margin: 0 auto 2.4rem; padding: 1rem 1.4rem;
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
       box-shadow: 0 16px 36px -24px var(--shadow);
     }
-    .phil-notes p.phil-notes-logo img { width: 100%; height: auto; }
+    .class-notes p.class-notes-logo img { width: 100%; height: auto; }
 
     /* Contents list at the top of the notes */
-    .phil-notes .phil-notes-toc-title {
+    .class-notes .class-notes-toc-title {
       font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em;
       text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem;
     }
-    .phil-notes > ul:first-of-type {
+    .class-notes > ul:first-of-type {
       list-style: none; padding: 0.55rem 1.4rem; margin-bottom: 0.5rem;
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
     }
-    .phil-notes > ul:first-of-type li { margin: 0; padding: 0.55rem 0; line-height: 1.45; }
-    .phil-notes > ul:first-of-type li + li { border-top: 1px solid var(--border); }
-    .phil-notes > ul:first-of-type a { color: var(--text); font-weight: 600; text-decoration: none; }
-    .phil-notes > ul:first-of-type a:hover { color: var(--accent); text-decoration: underline; }
+    .class-notes > ul:first-of-type li { margin: 0; padding: 0.55rem 0; line-height: 1.45; }
+    .class-notes > ul:first-of-type li + li { border-top: 1px solid var(--border); }
+    .class-notes > ul:first-of-type a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .class-notes > ul:first-of-type a:hover { color: var(--accent); text-decoration: underline; }
 
     /* Week headings: chapter breaks with room for the sticky header */
-    .phil-notes h1 {
+    .class-notes h1 {
       font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800;
       line-height: 1.15; letter-spacing: -0.015em;
       margin: 3.25rem 0 1.25rem; padding-top: 2.25rem;
       border-top: 1px solid var(--border);
       scroll-margin-top: 6rem;
     }
-    .phil-notes h1:first-of-type { margin-top: 2.75rem; padding-top: 0; border-top: 0; }
-    .phil-notes h1 a[id] { scroll-margin-top: 6rem; }
+    .class-notes h1:first-of-type { margin-top: 2.75rem; padding-top: 0; border-top: 0; }
+    .class-notes h1 a[id] { scroll-margin-top: 6rem; }
 
     /* Opening verse line under each week heading */
-    .phil-notes > h1 + p {
+    .class-notes > h1 + p {
       border-left: 3px solid var(--accent-soft); padding-left: 1.1rem;
       margin-bottom: 1.6rem; font-size: 1.08rem; line-height: 1.6;
     }
     /* Bold-only paragraphs are the notes' subheads (e.g. "Conclusion") */
-    .phil-notes > p:has(> strong:only-child) {
+    .class-notes > p:has(> strong:only-child) {
       font-family: var(--font-display); font-size: 1.18rem; font-weight: 700;
       line-height: 1.35; letter-spacing: -0.01em;
       margin: 1.9rem 0 0.8rem;
     }
-    .phil-notes > h1 + p:has(> strong:only-child) {
+    .class-notes > h1 + p:has(> strong:only-child) {
       font-family: var(--font-body); font-size: 1.08rem; font-weight: 600; line-height: 1.6;
       margin: 0 0 1.6rem;
     }
 
     /* Nested note lists */
-    .phil-notes ol, .phil-notes ul { margin-bottom: 1.15rem; padding-left: 1.65rem; }
-    .phil-notes li { margin-bottom: 0.45rem; overflow-wrap: break-word; }
-    .phil-notes li > ol, .phil-notes li > ul { margin: 0.45rem 0 0.6rem; }
+    .class-notes ol, .class-notes ul { margin-bottom: 1.15rem; padding-left: 1.65rem; }
+    .class-notes li { margin-bottom: 0.45rem; overflow-wrap: break-word; }
+    .class-notes li > ol, .class-notes li > ul { margin: 0.45rem 0 0.6rem; }
 
-    .phil-notes hr.phil-notes-rule { border: 0; border-top: 1px solid var(--border); margin: 2.25rem 0; }
-    .phil-notes a:focus-visible, .phil-notes-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .phil-notes-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-    .phil-notes-end .transcript-back { margin-bottom: 0; }
+    .class-notes hr.class-notes-rule { border: 0; border-top: 1px solid var(--border); margin: 2.25rem 0; }
+    .class-notes a:focus-visible, .class-notes-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .class-notes-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .class-notes-end .transcript-back { margin-bottom: 0; }
 
     @media (max-width: 600px) {
       html { scroll-padding-top: 4.75rem; }
-      .phil-notes { font-size: 1.02rem; }
-      .phil-notes p.phil-notes-logo { padding: 0.8rem 1rem; margin-bottom: 1.8rem; }
-      .phil-notes ol, .phil-notes ul { padding-left: 1.4rem; }
-      .phil-notes li > ol, .phil-notes li > ul { padding-left: 1.25rem; }
-      .phil-notes > ul:first-of-type { padding-inline: 1.1rem; }
+      .class-notes { font-size: 1.02rem; }
+      .class-notes p.class-notes-logo { padding: 0.8rem 1rem; margin-bottom: 1.8rem; }
+      .class-notes ol, .class-notes ul { padding-left: 1.4rem; }
+      .class-notes li > ol, .class-notes li > ul { padding-left: 1.25rem; }
+      .class-notes > ul:first-of-type { padding-inline: 1.1rem; }
     }
   </style>
 </head>
@@ -181,8 +181,8 @@
 
   <main>
     <section class="section">
-      <div class="container phil-notes-wrap">
-        <div class="transcript-head phil-notes-head">
+      <div class="container class-notes-wrap">
+        <div class="transcript-head class-notes-head">
           <a class="transcript-back" href="/classes">&larr; All classes</a>
           <h1 class="display-lg">Philippians — Rejoice in the Lord</h1>
           <p class="transcript-meta">Jim Hubek · Sunday School Class · October–November 2026</p>
@@ -192,9 +192,9 @@
             <a class="btn btn-outline" href="https://open.spotify.com/show/53WbcR9eRtqsDC18EqiSaK">Listen to the series</a>
           </div>
         </div>
-        <div class="transcript phil-notes">
-        <p class="phil-notes-logo"><img src="/classes/philippians-notes-image.jpg" alt="Center Church — Fixed on Jesus"></p>
-        <p class="phil-notes-toc-title">Contents</p>
+        <div class="transcript class-notes">
+        <p class="class-notes-logo"><img src="/classes/philippians-notes-image.jpg" alt="Center Church — Fixed on Jesus"></p>
+        <p class="class-notes-toc-title">Contents</p>
         <ul>
           <li><a href="#_Toc248079915">Week 1- (Philippians 1:1-11) Praying with Joy</a></li>
           <li><a href="#_Toc248079916">Week 2- (Philippians 1:12-26) Joy at the Advancement of the Gospel</a></li>
@@ -795,12 +795,12 @@
             <li>Occurs 2 times in Philippians (2:17,18).</li>
           </ol></li>
         </ol>
-        <hr class="phil-notes-rule" />
+        <hr class="class-notes-rule" />
         <p><strong>For Further Reading</strong>:</p>
         <p>Carson, D.A., Praying with Paul, A Call to Spiritual Reformation, 2nd Edition, Grand Rapids, MI: Baker Academic, 2014.</p>
         <p>Eadie, John. A Commentary on the Greek Text of Paul’s Letter to the Philippians. Birmingham, AL: Solid Ground Christian Books, 1858.</p>
         </div>
-        <div class="phil-notes-end">
+        <div class="class-notes-end">
           <a class="transcript-back" href="/classes">&larr; All classes</a>
         </div>
       </div>
