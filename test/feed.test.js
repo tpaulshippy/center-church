@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { parseFeed, monthLabel, buildFacets } from "../src/feed.js";
+import { parseFeed, monthLabel, buildFacets, getFeed } from "../src/feed.js";
 
 const DIRECT1 = "https://example.com/ep1.mp3";
 const DIRECT2 = "https://example.com/ep2.mp3";
@@ -69,6 +69,37 @@ describe("monthLabel", () => {
 
   it("passes garbage through", () => {
     assert.equal(monthLabel("nope"), "nope");
+  });
+});
+
+describe("getFeed", () => {
+  it("rotates a dummy Authorization cache-buster and falls back without it on rejection", async () => {
+    const calls = [];
+    const prevCaches = globalThis.caches;
+    const prevFetch = globalThis.fetch;
+    globalThis.caches = { default: { match: async () => null, put: async () => {} } };
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url, headers: init.headers });
+      return calls.length === 1
+        ? new Response("nope", { status: 401 })
+        : new Response(RSS, { status: 200 });
+    };
+    try {
+      const data = await getFeed(
+        new Request("https://example.com/api/sermons"),
+        { waitUntil: () => {} },
+        "https://anchor.fm/s/test/podcast/rss",
+        "/api/sermons-feed",
+      );
+      assert.deepEqual(data.items.map((i) => i.title), ["Acts 19:1-20", "Acts 20:13-38"]);
+      assert.equal(calls.length, 2);
+      assert.match(calls[0].headers.authorization, /^Bearer centerchurch-feed-cache-\d+$/);
+      assert.equal(calls[1].headers.authorization, undefined);
+      assert.match(calls[0].url, /\?cb=\d+$/);
+    } finally {
+      globalThis.caches = prevCaches;
+      globalThis.fetch = prevFetch;
+    }
   });
 });
 

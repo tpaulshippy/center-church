@@ -2,7 +2,11 @@ import { SPEAKER_MAP, SPEAKER_NAMES } from "../speakers.js";
 import { cleanText, cleanRichText, directAudio, linkifyHtml } from "./text.js";
 import { seriesKeyOf } from "./series.js";
 
-export const SERMON_FEED_URL = "https://hub.centergilbert.com/media/podcast/30626/feed.rss";
+// hub.centergilbert.com/media/podcast/30626/feed.rss 301s to this Anchor
+// URL; fetch it directly so the Authorization cache-buster in getFeed is
+// not stripped on the cross-origin redirect (Workers strips it by default
+// for compatibility_date >= 2025-09-01).
+export const SERMON_FEED_URL = "https://anchor.fm/s/119cbef70/podcast/rss";
 export const PODCAST_FEED_URL = "https://anchor.fm/s/e750e370/podcast/rss";
 // Classes podcast (Center Church | Classes); its episode GUIDs match the hub-feed copies.
 export const CLASS_FEED_URL = "https://anchor.fm/s/11b69e79c/podcast/rss";
@@ -84,24 +88,39 @@ export function parseFeed(xml) {
 // (/api/sermons, /api/podcast) and the archive search handlers.
 export async function getFeed(request, ctx, feedUrl, cachePath) {
   const cache = caches.default;
-  const key = new Request(new URL(cachePath, request.url).toString(), request);
+  // "-v2": flush parsed entries cached from the pre-fix feed fetch below.
+  const key = new Request(new URL(cachePath + "-v2", request.url).toString(), request);
   const cached = await cache.match(key);
   if (cached) {
     const data = await cached.json();
     if (data && data.items && data.items.length) return data;
   }
-  // Anchor sends s-maxage≈1 week on the RSS, so a colo can hand back a
-  // week-old feed and edits made in Spotify for Creators (dates,
-  // descriptions, new episodes) never show up. Put the fetch in a
-  // SERMON_API_TTL-second cache bucket so the upstream URL itself rolls
-  // over every TTL, and pin the subrequest TTL to match. Freshness then
-  // depends only on our own TTL, never on a stale colo copy.
+  // Anchor sits behind Fastly Varnish with s-maxage≈1 week on the RSS, so a
+  // POP can hand back a week-old feed and edits made in Spotify for
+  // Creators (dates, descriptions, new episodes) never show up. The
+  // ?cb= bucket rotation alone does not fix this: Fastly's cache key
+  // ignores the query string (Age is unchanged across ?cb= values), but
+  // the response Varies on Authorization — so a dummy bearer token that
+  // rotates every SERMON_API_TTL bucket varies the Fastly key and forces
+  // a miss straight to origin, which ignores it on the public RSS. The
+  // token is just the bucket timestamp, not a credential. Pin the
+  // subrequest TTL to match. Freshness then depends only on our own TTL,
+  // never on a stale POP copy. (2026-12-20: Matthew 1:18–25 was first
+  // upstream for 7h while /api/sermons served the pre-publish cache.)
   const bucket = Math.floor(Date.now() / (SERMON_API_TTL * 1000));
   const bust = (feedUrl.includes("?") ? "&" : "?") + "cb=" + bucket;
-  const rssRes = await fetch(feedUrl + bust, {
-    headers: { "user-agent": "CenterChurchSite/1.0 (+https://centergilbert.com)" },
-    cf: { cacheTtl: SERMON_API_TTL, cacheEverything: true },
-  });
+  const fetchFeed = (headers) =>
+    fetch(feedUrl + bust, {
+      headers,
+      cf: { cacheTtl: SERMON_API_TTL, cacheEverything: true },
+    });
+  const ua = "CenterChurchSite/1.0 (+https://centergilbert.com)";
+  let rssRes = await fetchFeed({ "user-agent": ua, authorization: "Bearer centerchurch-feed-cache-" + bucket });
+  if (!rssRes.ok) {
+    // Fall back unauthenticated in case Anchor ever rejects unknown
+    // credentials on the public RSS.
+    rssRes = await fetchFeed({ "user-agent": ua });
+  }
   if (!rssRes.ok) throw new Error("feed status " + rssRes.status);
   const items = parseFeed(await rssRes.text());
   if (!items.length) throw new Error("empty feed");
