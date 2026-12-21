@@ -21,6 +21,14 @@ MODEL_NAME="${MODEL_NAME:-ggml-large-v3-turbo.bin}"
 MODEL_DIR="${MODEL_DIR:-$HOME/.cache/center-church-whisper}"
 MODEL_URL="${MODEL_URL:-https://huggingface.co/ggerganov/whisper.cpp/resolve/main/${MODEL_NAME}}"
 THREADS="${THREADS:-8}"
+# Without an initial prompt, large-v3-turbo sometimes locks into an
+# all-lowercase, unpunctuated style for the whole file (2026-12-20
+# Matthew 1:18–25: 0 sentence punctuation in 5,402 words, which the
+# renderer then sees as a single sentence/one giant paragraph). A
+# prompt that demonstrates the desired style fixes the output on the
+# same audio/model. Override with PROMPT="..." (e.g. passage-aware
+# from run-sermons.py); PROMPT="" disables.
+PROMPT="${PROMPT:-This is a Sunday sermon. Sentences are fully punctuated.}"
 
 [ -n "$AUDIO" ] || { echo "Usage: $0 <audio-url-or-file> [out-prefix]" >&2; exit 1; }
 command -v whisper-cli >/dev/null || {
@@ -49,8 +57,11 @@ esac
 [ -f "$SRC" ] || { echo "Not found: $SRC" >&2; exit 1; }
 
 echo "Transcribing (large-v3-turbo, word timestamps)..."
+PROMPT_ARGS=()
+[ -n "$PROMPT" ] && PROMPT_ARGS=(--prompt "$PROMPT")
 # shellcheck disable=SC2086
 whisper-cli -m "$MODEL_DIR/$MODEL_NAME" -l en --split-on-word \
+  ${PROMPT_ARGS[@]+"${PROMPT_ARGS[@]}"} \
   --output-txt --output-json-full --output-file "$OUT" \
   -t "$THREADS" "$SRC"
 

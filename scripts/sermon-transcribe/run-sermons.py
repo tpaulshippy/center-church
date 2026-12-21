@@ -95,6 +95,20 @@ def is_silent_audio(volumedetect_output):
     except ValueError:
         return False
 
+def punct_reason(text, nwords):
+    """Return a skip reason if the transcript has (almost) no sentence
+    punctuation. Whisper without an initial prompt can lock into an
+    all-lowercase, unpunctuated style for a whole file (2026-12-20,
+    Matthew 1:18–25: 0 enders in 5,402 words); the renderer needs
+    sentence boundaries or the sermon becomes one giant paragraph.
+    Real speech ends a sentence every ~15–25 words, so 1 per 60 words
+    is a generous floor. transcribe-local.sh now passes a
+    "fully punctuated" prompt by default — this gate is the backstop."""
+    punct = sum(text.count(c) for c in ".!?")
+    if punct < max(10, nwords // 60):
+        return f"unpunctuated ({punct} sentence-enders in {nwords} words)"
+    return None
+
 def repetition_reason(word_list):
     """Return a skip reason if the transcript looks like decoder hallucination."""
     toks = [re.sub(r"[^\w']", "", w.lower()) for w in word_list]
@@ -128,7 +142,8 @@ def _run(start, maxn):
         # Hour-long uploads OOM large-v3-turbo on this machine: use medium.
         # (Also: several are .m4a, which whisper-cli can't decode at all —
         # everything is ffmpeg-normalized to wav below regardless.)
-        tenv = {"THREADS": os.environ.get("THREADS", "8")}
+        tenv = {"THREADS": os.environ.get("THREADS", "8"),
+                "PROMPT": f"This is a Sunday sermon on {item['title']}. Sentences are fully punctuated."}
         if dur_secs(item.get("duration")) > 50 * 60:
             tenv["MODEL_NAME"] = "ggml-medium.bin"
             log(f"[{n}] long episode ({item.get('duration')}), using medium model")
@@ -166,9 +181,10 @@ def _run(start, maxn):
             skipped.append((item["title"], "transcribe failed"))
             continue
         try:
-            words = open(OUT + ".txt").read().split()
+            text = open(OUT + ".txt").read()
         except OSError:
-            words = []
+            text = ""
+        words = text.split()
         if len(words) < 100:
             log(f"[{n}] EMPTY/BROKEN transcript ({len(words)} words), skipping")
             skipped.append((item["title"], f"only {len(words)} words"))
@@ -177,6 +193,11 @@ def _run(start, maxn):
         if rep:
             log(f"[{n}] {rep.upper()}, skipping")
             skipped.append((item["title"], rep))
+            continue
+        punct = punct_reason(text, len(words))
+        if punct:
+            log(f"[{n}] {punct.upper()}, skipping (will retry on a later run)")
+            skipped.append((item["title"], punct))
             continue
         cmd = ["./scripts/transcripts/add-transcript.sh",
                "--transcript-file", OUT + ".txt",
