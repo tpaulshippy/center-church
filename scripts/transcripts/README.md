@@ -26,6 +26,19 @@ No API keys, no cost. Needs `whisper-cli` (`brew install whisper-cpp`).
     --title "Acts 21:1-14" --slug transcript-acts-21-1-14 --pubdate 2026-11-15
 ```
 
+**Concurrency: one `whisper-cli` at a time on this machine.** M1 Pro,
+8 cores / 16GB; each large-v3-turbo run is ~2GB RSS, so parallel runs
+mostly oversubscribe threads/memory (and serialize on the GPU anyway)
+rather than finishing sooner, with added OOM/flake risk.
+`transcribe-local.sh` enforces this with a machine-wide lock
+(`/tmp/center-church-whisper.lock`, wait-and-reclaim-stale; disable
+with `WHISPER_LOCK=""`). Direct `whisper-cli` calls that bypass the
+script (e.g. one-off lane scripts) must take the same lock or simply
+not overlap script runs. (2026-12-20's unpunctuated transcript was
+*not* caused by concurrency — the same clip reproduced/fixed under
+load with only `--prompt` changed — but serializing removes that
+confounding variable.)
+
 Podcast episode (same local flow — output defaults to `public/podcast/`):
 
 ```bash
