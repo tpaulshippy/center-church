@@ -93,9 +93,10 @@ describe("getFeed", () => {
       );
       assert.deepEqual(data.items.map((i) => i.title), ["Acts 19:1-20", "Acts 20:13-38"]);
       assert.equal(calls.length, 2);
-      assert.match(calls[0].headers.authorization, /^Bearer centerchurch-feed-cache-\d+$/);
+      assert.match(calls[0].headers.authorization, /^Bearer centerchurch-feed-cache-\d+-[a-z0-9]+-[a-z0-9]+$/);
       assert.equal(calls[1].headers.authorization, undefined);
-      assert.match(calls[0].url, /\?cb=\d+$/);
+      assert.match(calls[0].url, /\?cb=\d+-[a-z0-9]+-[a-z0-9]+$/);
+      assert.notEqual(calls[0].url, calls[1].url);
     } finally {
       globalThis.caches = prevCaches;
       globalThis.fetch = prevFetch;
