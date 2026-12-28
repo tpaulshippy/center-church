@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praying with Paul Class Notes — Center Church Gilbert</title>
+  <meta name="description" content="Read Jim Hubek's class notes for Center Church's nine-week Sunday School series Praying with Paul (September–November 2025) — or download them as a PDF." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=23" />
+  <link rel="stylesheet" href="/transcript.css?v=3" />
+  <style>
+    /* Philippians class notes — long-form reading styles scoped to this
+       page only (the shared stylesheets stay untouched). Colours use the
+       theme tokens from styles.css, so the page follows light/dark. */
+    html { scroll-padding-top: 6rem; }
+    .class-notes-wrap { max-width: 46rem; }
+    .class-notes-head .transcript-desc { max-width: 42rem; }
+    .class-notes-head .btn-row { margin-top: 1.4rem; }
+
+    .class-notes { font-size: 1.06rem; line-height: 1.72; color: var(--text); }
+    .class-notes p { margin-bottom: 1rem; overflow-wrap: break-word; }
+
+    /* Printed-header logo: the image sits on white, so it is presented
+       as a small white plate in both themes (intentional in dark mode,
+       where it reads as the printed sheet's header). */
+    .class-notes p.class-notes-logo {
+      max-width: 30rem; margin: 0 auto 2.4rem; padding: 1rem 1.4rem;
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 16px 36px -24px var(--shadow);
+    }
+    .class-notes p.class-notes-logo img { width: 100%; height: auto; }
+
+    /* Contents list at the top of the notes */
+    .class-notes .class-notes-toc-title {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem;
+    }
+    .class-notes > ul:first-of-type {
+      list-style: none; padding: 0.55rem 1.4rem; margin-bottom: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    }
+    .class-notes > ul:first-of-type li { margin: 0; padding: 0.55rem 0; line-height: 1.45; }
+    .class-notes > ul:first-of-type li + li { border-top: 1px solid var(--border); }
+    .class-notes > ul:first-of-type a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .class-notes > ul:first-of-type a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Week headings: chapter breaks with room for the sticky header */
+    .class-notes h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.015em;
+      margin: 3.25rem 0 1.25rem; padding-top: 2.25rem;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 6rem;
+    }
+    .class-notes h1:first-of-type { margin-top: 2.75rem; padding-top: 0; border-top: 0; }
+    .class-notes h1 a[id] { scroll-margin-top: 6rem; }
+
+    /* Opening verse line under each week heading */
+    .class-notes > h1 + p {
+      border-left: 3px solid var(--accent-soft); padding-left: 1.1rem;
+      margin-bottom: 1.6rem; font-size: 1.08rem; line-height: 1.6;
+    }
+    /* Bold-only paragraphs are the notes' subheads (e.g. "Conclusion") */
+    .class-notes > p:has(> strong:only-child) {
+      font-family: var(--font-display); font-size: 1.18rem; font-weight: 700;
+      line-height: 1.35; letter-spacing: -0.01em;
+      margin: 1.9rem 0 0.8rem;
+    }
+    .class-notes > h1 + p:has(> strong:only-child) {
+      font-family: var(--font-body); font-size: 1.08rem; font-weight: 600; line-height: 1.6;
+      margin: 0 0 1.6rem;
+    }
+
+    /* Nested note lists */
+    .class-notes ol, .class-notes ul { margin-bottom: 1.15rem; padding-left: 1.65rem; }
+    .class-notes li { margin-bottom: 0.45rem; overflow-wrap: break-word; }
+    .class-notes li > ol, .class-notes li > ul { margin: 0.45rem 0 0.6rem; }
+
+    .class-notes hr.class-notes-rule { border: 0; border-top: 1px solid var(--border); margin: 2.25rem 0; }
+    .class-notes a:focus-visible, .class-notes-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .class-notes-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .class-notes-end .transcript-back { margin-bottom: 0; }
+
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 4.75rem; }
+      .class-notes { font-size: 1.02rem; }
+      .class-notes p.class-notes-logo { padding: 0.8rem 1rem; margin-bottom: 1.8rem; }
+      .class-notes ol, .class-notes ul { padding-left: 1.4rem; }
+      .class-notes li > ol, .class-notes li > ul { padding-left: 1.25rem; }
+      .class-notes > ul:first-of-type { padding-inline: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Center Church home">
+        <img class="brand-logo brand-logo-dark" src="/logo.png" alt="Center Church" />
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li class="has-menu">
+            <a href="/visit">New?</a>
+            <ul class="dropdown">
+              <li><a href="/visit">Plan Your Visit</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a href="/connect">Connect</a>
+            <ul class="dropdown">
+              <li><a href="/connect">Ministries</a></li>
+              <li><a href="/calendar">Church Calendar</a></li>
+              <li><a href="https://centerchurchgilbert.churchcenter.com/groups/small-groups?enrollment=open_signup%2Crequest_to_join&filter=enrollment">Find a Small Group</a></li>
+              <li><a href="https://centerchurchgilbert.churchcenter.com/registrations">Serve With Us</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a href="/about">About</a>
+            <ul class="dropdown">
+              <li><a href="/about">Our Mission</a></li>
+              <li><a href="/beliefs">Our Beliefs</a></li>
+              <li><a href="/leadership">Leadership</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <a class="active" href="/sermons">Resources</a>
+            <ul class="dropdown">
+              <li><a href="/sermons">Sermons</a></li>
+              <li><a class="active" href="/classes">Classes</a></li>
+              <li><a href="/podcast">Fixed on Jesus Podcast</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="https://centerchurchgilbert.churchcenter.com/login?return=/home">Login to the App</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-dark" href="https://pushpay.com/g/centergilbert">GIVE</a>
+        <button class="hamburger" data-menu-toggle aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" data-mobile-menu>
+      <details>
+        <summary>New?</summary>
+        <a href="/visit">Plan Your Visit</a>
+        <a href="/contact">Contact Us</a>
+      </details>
+      <details>
+        <summary>Connect</summary>
+        <a href="/connect">Ministries</a>
+        <a href="/calendar">Church Calendar</a>
+        <a href="https://centerchurchgilbert.churchcenter.com/groups/small-groups?enrollment=open_signup%2Crequest_to_join&filter=enrollment">Find a Small Group</a>
+        <a href="https://centerchurchgilbert.churchcenter.com/registrations">Serve With Us</a>
+        <a href="/contact">Contact Us</a>
+      </details>
+      <details>
+        <summary>About</summary>
+        <a href="/about">Our Mission</a>
+        <a href="/beliefs">Our Beliefs</a>
+        <a href="/leadership">Leadership</a>
+      </details>
+      <details>
+        <summary>Resources</summary>
+        <a href="/sermons">Sermons</a>
+        <a href="/classes">Classes</a>
+        <a href="/podcast">Fixed on Jesus Podcast</a>
+      </details>
+      <a class="mobile-give" href="https://pushpay.com/g/centergilbert">Give</a>
+      <a class="mobile-login" href="https://centerchurchgilbert.churchcenter.com/login?return=/home">Login to the App</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container class-notes-wrap">
+        <div class="transcript-head class-notes-head">
+          <a class="transcript-back" href="/classes">&larr; All classes</a>
+          <h1 class="display-lg">Praying with Paul</h1>
+          <p class="transcript-meta">Jim Hubek &middot; Sunday School Class &middot; September&ndash;November 2025</p>
+          <p class="transcript-desc">The notes for all nine weeks of Jim Hubek&rsquo;s Sunday School series on Paul&rsquo;s prayers &mdash; read them here, or download the PDF to take along.</p>
+          <div class="btn-row">
+            <a class="btn btn-dark" href="/classes/praying-with-paul-notes.pdf" download>Download PDF</a>
+            <a class="btn btn-outline" href="https://open.spotify.com/show/53WbcR9eRtqsDC18EqiSaK">Listen to the series</a>
+          </div>
+        </div>
+        <div class="transcript class-notes">
+        <p class="class-notes-logo"><img src="/classes/praying-with-paul-notes-image.jpg" alt="Center Church &mdash; Fixed on Jesus"></p>
+        <p class="class-notes-toc-title">Contents</p>
+<ul>
+          <li><a href="#_Toc248780102">Week 1- Worthy Petitions from 2 Thessalonians 1:3-12</a></li>
+          <li><a href="#_Toc248780103">Week 2- A Passion for People from 1Thessalonians 3:9-13</a></li>
+          <li><a href="#_Toc248780104">Week 3- A Prayer to Discern God’s Will from Colossians 1:9-14</a></li>
+          <li><a href="#_Toc248780105">Week 4- A Prayer to Discover what is Excellent from Philippians1:9-11</a></li>
+          <li><a href="#_Toc248780106">Week 5- Review of Paul’s Prayers for People: 2 Thessalonians-&gt;Philippians</a></li>
+          <li><a href="#_Toc248780107">Week 6- A Prayer to Know God Better from Ephesians 1:15-23</a></li>
+          <li><a href="#_Toc248780108">Week 7- A Prayer to be Strengthened with Power-from Ephesians 3:14-17a</a></li>
+          <li><a href="#_Toc248780109">Week 8- A Prayer to Grasp Christ’s Love and More from Ephesians 3:17b-21</a></li>
+          <li><a href="#_Toc248780110">Week 9- A Prayer for the Advancement of the Gospel- Romans 15:30-33</a></li>
+          <li><a href="#_Toc248780111">For Further Reading:</a></li>
+        </ul>
+        <h1><a id="_Toc248780102"></a>Week 1- Worthy Petitions from 2 Thessalonians 1:3-12</h1><p><strong><sup>11</sup>To this end we always pray for you, that our God may make you worthy...</strong></p><p><strong>Paul’s motivation to pray (1:3-10)</strong></p><p>“To this end…” (at the beginning of v11) means “because of this.</p><p>Because of what? -&gt;Look to the preceding verses 3-10 to find out.</p><ol><li>Thankfulness for signs of grace (v3-4)<ol><li>Paul sees their faith growing.</li><li>Paul sees their love of one another increasing.</li><li>Paul sees their endurance thru persecution and affliction.</li><li>This convinces him that they are genuine believers, so much so that he tells all the other churches (boasts) about them.</li></ol></li><li>Confidence in coming vindication (v5-10) <ol><li>God’s coming judgment is righteous-He will make things right!</li><li>The signs of grace are evidence that God will count you worthy.</li><li>And he will justly repay those who afflict you when Jesus returns.</li><li>Vengeance is reserved <ol><li>for those who do not know God,</li><li>for those who do not obey the gospel of Jesus.</li></ol></li><li>On that day God will be glorified in you and marveled.</li></ol></li><li>Conclusion: Paul is motivated to pray for these believers because he is sure they are genuine believers enroute to being made worthy and because God has promised to vindicate them on the judgment day.</li></ol><p><strong>Paul’s worthy petitions (1:11)</strong></p><ol><li>To be made worthy of God’s calling.</li></ol><p>In light of the evidence of grace (as per v3-4), he prays for God to complete his work and make them worthy on the final day (as per v5).</p><ol><li>To have each Christian’s faith prompted purposes fulfilled (in 2 steps).<ol><li>To “fulfil every resolve for good” refers to desires to do good for others. Paul prays that these desires to do good will increase.</li><li>To “fulfill every work of faith” refers to the actual doing of these good desires. Paul prays that your desires to do good will actually be done.</li><li>“By his power”-&gt;note that these desires and good deeds are empowered by the Holy Spirit working in us (-&gt;Eph 2:10).</li></ol></li><li>Application: Pray for specific Christians or groups of Christians to grow in their desire to serve and in their acts of service, all by his power.</li></ol><p><strong>The Goal of Paul’s Prayer (1:12) 	</strong>“So that:”</p><ol><li>Paul seeks the glorification of the Lord Jesus.<ol><li>These works of faith (v11) and signs of grace (v3-4) glorify Jesus.</li><li>This is the goal of his 2<sup>nd</sup> petition (fulfilled faith prompted promises).</li></ol></li><li>Paul seeks the glorification of believers.<ol><li>Note this unexpected phrase, “and you (be glorified) in him”.</li><li>This is the goal of his 1<sup>st</sup> petition (to be made worthy on that day (v5).</li><li>It explains why his look for future vengeance (v6-8) motivates him.</li></ol></li><li>Paul grounds his prayer in the grace of God.<ol><li>“According to the grace of our God and the Lord Jesus Christ.” </li><li>To ensure they do not try harder in their own strength.</li><li>Fulfilment of these worthy petitions is by the grace of God alone.</li></ol></li></ol><h1><a id="_Toc248780103"></a>Week 2- A Passion for People from 1Thessalonians 3:9-13</h1><p><strong><sup>12</sup>May the Lord make you increase and abound in love for one another… </strong></p><p><strong>Paul’s thankfulness for God’s people (3:9)</strong></p><p>“What thanksgiving can we return to God for you…”</p><ol><li>Thankfulness motivates Paul in this letter. <ol><li>1 Thess 1:2-Paul always gives thanks, constantly praying for them.</li><li>1 Thess 2:13-thankful that they received and accepted the Word.</li><li>1 Thess 3:9-thankful for all the joy they bring Paul before God.</li></ol></li><li>Paul feels joy before the Lord because of them<ol><li>3:9b literally translates as “because of all the joy with which we rejoice because of you before our God”.</li><li>Paul enjoys that which pleases God in them.</li></ol></li><li>Paul’s thanksgiving and joy are God focused, yet encouraging. (-&gt;2:4-6)<ol><li>Paul gives God the glory for what has happened.</li><li>Paul takes joy in what God takes joy in. He’s not doing it for himself. </li><li>This encourages the Thessalonians without flattering them.</li></ol></li></ol><p><strong>Paul’s desire is to be with them to strengthen them (3:10-11)</strong></p><ol><li>Paul earnestly wants to be with them “face to face”.<ol><li>Repeats what he’s already said in 2:17-18, </li><li>And 3:6 admits that the desire is mutual.</li></ol></li><li>To supply what is lacking in your faith.<ol><li>He wants to strengthen their faith, not just be with them.</li><li>Meeting face to face will enable him to do this more effectively.</li><li>So, he prays that God might direct his way to them.</li></ol></li><li>Application: Prioritize pray for people to be together and not remain isolated.</li></ol><p><strong>Paul prays that they would grow in their love for one another (3:12)</strong></p><ol><li>May the Lord make you <strong>increase</strong> in love for one another.<ol><li>Let love of the brothers and sisters grow among them.</li><li>It starts with “one another” and increases toward “all”.</li></ol></li><li>May the Lord make you <strong>abound </strong>in love for one another.<ol><li>Let love of the brothers and sisters overflow towards “all”.</li><li>Note that this prayer was answered by the time of 2 Thess 1:3.</li></ol></li><li>Their love should imitate Paul’s love for them -&gt;1 Thess 1:6, 2:14.</li><li>Application: Prioritize pray for people to grow in love for one another,<ol><li>Over prayers for their health and wealth.</li><li>Over prayers for their physical comfort and material success. </li></ol></li></ol><p><strong>The Goal of Paul’s Prayer (3:13) 	</strong>“So that:”</p><ol><li>Paul prays that God may establish their hearts.<ol><li>Establish means to strengthen.</li><li>It also means to be set upon a firm foundation.</li></ol></li><li>To be blameless in holiness at the coming of our Lord Jesus.<ol><li>The goal is to be blameless and faultless on that day.</li><li>Speaks of a process of gradually becoming holy,</li><li>Or as the pray of 2 Thess 1:11-13 says:<ol><li>To be worthy of his calling,</li><li>And glorified in Christ Jesus on that day.</li></ol></li></ol></li><li>Application: Pray that the people in our church grow in such a way as to be found holy on that day!</li></ol><h1><a id="_Toc248780104"></a>Week 3- A Prayer to Discern God’s Will from Colossians 1:9-14</h1><p><strong><sup>9</sup>We have not ceased praying for you, asking that you may be filled with the knowledge of his will… </strong></p><p><strong>Paul prays for believers he has never met (1:3-9a)</strong></p><ol><li>“From the day we heard”<ol><li>The verb “heard” occurs three times (in 1:4, 6 and 9).</li><li>This indicates that Paul has never met these Christians.</li><li>Epaphras taught them and made them known to Paul (1:7-8).</li></ol></li><li>Yet since that day he has not ceased to pray for them,<ol><li>Indicated by the “always” of 1:3 and “have not ceased” of 1:9,</li><li>Consistent with how he prayed for others (1 Thess 3:10, 2 Thess 1:11).</li></ol></li></ol><p><strong>Paul prays for believers to be filled with the knowledge of God’s will (1:9b)</strong></p><ol><li>His one request for them is to be <strong>filled </strong>with the knowledge of his will.<ol><li>“Filled” is the main verb of this prayer (which runs from 1:9-14).</li><li>“Filled” indicates a process that reaches a satisfactory conclusion. </li><li>What are they to filled with? -&gt;the knowledge of God’s will, <ol><li>Knowledge gained by really knowing and experiencing God.</li><li>“Will” means to want or desire-&gt; Know what God wants.</li></ol></li></ol></li><li>The knowledge of God’s will in this pray is not primarily:<ol><li>God’s personal will for me-&gt;Where to work, where to live, etc.</li><li>Facts or theological truths about God-&gt;knowing about God.</li></ol></li><li>The knowledge of God’s will in this pray is:<ol><li>Tempered by wisdom and understanding-&gt;It’s discerning.<ol><li>How best to respond in a given situation.</li><li>What best to do or how to advance in a given situation.</li></ol></li><li>Spiritual-&gt;Led by the Spirit in every situation.</li><li>As per Ps 143:10-&gt;Teach me to do your will.</li><li>As per Rom 12:2-&gt;Be able to test, approve (or discern) his will.</li></ol></li></ol><p><strong>Paul purposes for them to fully please the Lord (1:10a)</strong></p><ol><li>“So as” indicates purpose, or the reason we need to be filled with the knowledge of his will.</li><li> “So as to walk in a manner worthy”<ol><li>Speaks of walking worthily now throughout this life, </li><li>As opposed to just being made worthy at the end (2 Thess 1:11-12).</li></ol></li><li>A worthy walk fully pleases the Lord now<ol><li>It is what God wants for us, now in every circumstance.</li><li>It is God’s will for us, now in every situation.</li></ol></li><li>Conclusion: God wants every believer to be filled with discernment regarding how to please him in every circumstance.</li></ol><p><strong>Four characteristics of a life fully pleasing to the Lord (1:10b-12)</strong></p><ol><li>Bearing fruit in every good work-&gt;Gal 5:22-23, Eph 2:10,</li><li>Increasing in our knowledge of God by walking with him,</li><li>Being strengthened with all power to patiently endure all trials,</li><li>Joyfully giving thanks-An attitude of gratitude for everything provided by God<ol><li>A share in the inheritance-&gt;We are adopted children!</li><li>Delivered from a dark domain-&gt;We no longer wander aimlessly!</li><li>Transferred to the Son’s kingdom of light-He reigns in us!</li><li>Redemption and forgiveness of all our sins-&gt;No longer guilty!</li></ol></li></ol><p><strong>Application:</strong> Pray that believers will grow in their discernment of God’s will in every situation and that they will increasingly respond in ways that please him.</p><h1><a id="_Toc248780105"></a>Week 4- A Prayer to Discover what is Excellent from Philippians1:9-11</h1><p><strong><sup>9</sup>It is my prayer that your love may abound more and more, with knowledge and all discernment, <sup>10</sup>so that you may approve what is excellent…</strong></p><p><strong>Paul prays for his partners in Philippi (1:3-8)</strong></p><ol><li>“Because of your partnership in the gospel”<ol><li>Paul planted this church in Acts 16,</li><li>But he writes them from prison (1:7),</li><li>Yet he calls them partners who have provided for him (1:5,7).</li></ol></li><li>He prays for them whenever they come to mind (1:3).</li><li>He prays for them with great affection (1:4, 8).</li></ol><p><strong>Paul prays for what is excellent (1:9-10a)</strong></p><ol><li>“That your love may abound more and more”<ol><li>Recalls his prayer in 1 Thess 3:12, “may you… abound in love”,</li><li>But with more specificity and for a more immediate purpose.</li></ol></li><li>Specifically, love “with knowledge and all discernment”<ol><li>Knowledge (as per Paul’s prayer in Col 1:9)<ol><li>A mature grasp of gospel truth lived out.</li><li>Gained by knowing God for real, not just knowing about him.</li></ol></li><li>Discernment-moral perception across all of life’s experiences.</li><li>Our abounding love must be shaped by this knowledge/discernment<ol><li>Not by ignorance and insensitivity,</li><li>Not by stupidity and sentimentality.</li></ol></li><li>This kind of knowledge leads to sincere love of God and others.</li></ol></li><li>“So that you may approve what is excellent”-&gt;immediate purpose<ol><li>“Approve” means to test and discover what is best in a situation.</li><li>It’s a theme that is exemplified throughout Philippians.</li></ol></li><li>Application: Pray that we would discover what is most excellent and resolve to do it day by day as we grow in our love of God and one another. </li></ol><p><strong>Paul’s prayer is tied to the long view (1:10b-11a)</strong></p><ol><li>“For the day of Christ Jesus”<ol><li>Better translated “with a view to the day of Christ Jesus”.</li><li>We are to live now with that day in view.</li></ol></li><li> On the day of Christ Jesus, we will be:<ol><li>“Pure” or sincere in our motives,</li><li>“Blameless” or without fault, no longer giving offense,</li><li>“Filled with the fruit of righteousness” (Gal 5:22-23).</li></ol></li><li>“That comes through Jesus Christ”<ol><li>All righteous fruit, purity, blamelessness came to us through Christ.</li><li>A look back to the cross where his righteousness became ours.</li><li>Inspires a look to the future day when it will all be fulfilled,</li><li>And enables us to persevere along the way.</li></ol></li><li>Conclusion:<strong> </strong>Pray that we live today as we ought, knowing that someday we most certainly will be pure, blameless and righteous (Recall 1:6).</li></ol><p><strong>Paul does so for the glory of God, not himself (1:11b)</strong></p><ol><li>“To the glory and praise of God”, not of excellence. </li><li>Paul doesn’t make “excellence” the ultimate goal, <ol><li>That would be idolatrous, worship of excellence.</li><li>It’s not about how excellent others perceive us to be.</li></ol></li><li>If our pursuit of excellence is bound up in our own egos it is worthless.</li><li>If the things I love are taken away, is my joy in the Lord undiminished?</li></ol><h1><a id="_Toc248780106"></a>Week 5- Review of Paul’s Prayers for People: 2 Thessalonians-&gt;Philippians</h1><p><strong>2 Thessalonians 1:11-12-</strong>work to<strong> </strong>glorify him now to be declared worthy on that day.</p><ul><li>Requests:<ul><li>to make you worthy of his calling (<em>on that day</em>).</li><li>to fulfill every resolve for good and every work of faith by his power (<em>now</em>).</li></ul></li><li>Goals:<ul><li>So that the name of our Lord Jesus may be glorified in you (<em>now</em>).</li><li>And you (may be glorified) in him (<em>on that day</em>).</li></ul></li></ul><p><strong>1 Thessalonians 3:11-13-</strong>love one another now to be found blameless on that day.</p><ul><li>Requests:<ul><li>to direct our way to you (<em>so as</em> <em>to</em> <em>be</em> <em>face to face</em>).</li><li>to increase and abound in love for one another and for all.</li></ul></li><li>Goals:<ul><li>So that he may establish your hearts blameless in holiness before our God and Father, at the coming of our Lord Jesus.</li></ul></li></ul><p><strong>Colossians 1:9-10-</strong>Discern God’s will now so as to fully please him along the way.</p><ul><li>Request:<ul><li>To be filled with the knowledge of his will in all spiritual wisdom and understanding.</li></ul></li><li>Goal:<ul><li>So as to walk in a manner worthy of the Lord, fully pleasing to him.</li></ul></li></ul><p><strong>Philippians 1:9-11-</strong>Discern how best to love now to become blameless along the way.</p><ul><li>Request:<ul><li>That your love may abound more and more, with knowledge and all discernment.</li></ul></li><li>Goals:<ol><li>So that you may approve (<em>discover</em>) what is excellent,</li><li>In order to be pure and blameless for (with a view of) the day of Christ filled with the fruit of righteousness that comes through Jesus Christ,</li><li>To the glory and praise of God.</li></ol></li></ul><p><strong>Common Themes </strong></p><ul><li>Each prayer is for a church, a specific community of believers.</li><li>Each prayer is earnest and frequent.<ul><li>2 Thess 1-We always give thanks (v3) and always pray (v11). </li><li>1 Thess 3-We pray most earnestly night and day (v10).</li><li>Col 1-We always thank God (v3) and have not ceased to pray for you (v9).</li><li>Philip 1-I thank my God in all my remembrance of you (v3) always in every prayer of mine for you (v4).</li></ul></li><li>Each prayer is for Christians to walk worthily now in view of the final day. A worthy walk looks like what’s listed in Col 1:10b-14:<ul><li>Bearing fruit in every good work,</li><li>Increasing in the knowledge of God,</li><li>Strengthened with all power for all endurance and patience,</li><li>Joyfully giving thanks for the blessings of the gospel.</li></ul></li><li>Each prayer is a prayer for spiritual advancement and growth.<ul><li>Fulfill every resolve for good and work of faith (2 Thess 1:11),</li><li>Increase and abound in love for one another and for all (1 Thess 3:12),</li><li>To walk in a manner worthy, fully pleasing to him (Col 1:10),</li><li>That your love may abound more and more…so that you may approve what is excellent (Philip 1:9-10).</li></ul></li><li>Each prayer has the final day in view:<ul><li>So that you may be made worthy…and glorified…in him (2 Th 1:11-12).</li><li>So that he may establish your hearts blameless at his coming (1 Th 2:13).</li><li>Who has qualified you to share in the inheritance (Col 1:12).</li><li>So that…you may be pure and blameless for the day of Christ (Phil 1:10).</li></ul></li></ul><p><strong>Application:</strong></p><ul><li>Pray frequently for discernment in how to walk worthily each day.</li><li>Pray for revival so that we all live now in view of what we will be on that day.</li></ul><h1><a id="_Toc248780107"></a>Week 6- A Prayer to Know God Better from Ephesians 1:15-23</h1><p><strong><sup>17</sup>that the God of our Lord Jesus Christ, the Father of glory, may give you the Spirit of wisdom and revelation in the knowledge of him…</strong></p><p><strong>Paul’s thanksgiving for God’s intervening sovereign grace (1:15-16)</strong></p><ol><li>“For this reason,” recalls the sovereign grace of God listed in 1:3-14.<ol><li>Different from his prayers of 1 Thess, 2 Thess, Col and Philip.</li><li>God’s “every spiritual blessing” of v3-14 informs this prayer:<ol><li>God chose us in him to be holy and blameless (v4),</li><li>In love God predestined us for adoption (v5).</li><li>He redeemed us through Christ’s blood (v7).</li><li>He predestined us to obtain an inheritance (v11).</li><li>Upon believing he sealed us with the promised Holy Spirit (v13).</li></ol></li></ol></li><li>“Because I have heard of your faith and love” <ol><li>Similar to his prayers of 1 Thess, 2 Thess, Col and Philip.</li><li>Evidence of grace confirms God’s sovereign work in their lives.</li></ol></li><li>“I do not cease giving thanks” <ol><li>As in his other prayers he does not cease thanking God and praying,</li><li>For God’s sovereign grace and work evidenced in their lives.</li></ol></li></ol><p><strong>Paul prays for his people to know and experience God’s holy purposes (1:17-19a)</strong></p><ol><li>Paul’s Request-&gt; to know God better:<ol><li>Asks the Father of our Lord Jesus to give the Spirit-&gt;Trinity at work.</li><li>To know him better:<ol><li>In Wisdom-the Spirit provides wisdom in our walk with God,</li><li>In Revelation-the Spirit reveals God’s person and work to us,</li><li>Knowledge&gt;knowing God for real through experience of Him, not just facts about him.</li></ol></li></ol></li><li>How? -&gt;by enlightening the eyes of your heart:<ol><li>“Enlighten” implies knowing God better with our perception.</li><li>“Heart” implies also knowing God better with our affection.</li></ol></li><li>To know what? -&gt;Three crucial truths about his sovereign work:<ol><li>“The hope to which he has called you”<ol><li>Hope that looks to our <strong>future</strong> holy, blameless state before him.</li><li>This is not a hope to be called.</li><li>All who have heard and believed are sovereignly called.</li></ol></li><li>“The riches of his glorious inheritance in the saints”.<ol><li>Note this is described as God’s inheritance, not ours.</li><li>An inheritance God gained for himself through Christ.</li><li>In the OT, the inheritance was a parcel of land for a family to own and dwell within from generation to generation.</li><li>Similarly, this inheritance is God’s chosen place to dwell.</li><li>His inheritance is none other than his adopted, redeemed saints, both <strong>now and forever.</strong></li></ol></li><li>“The immeasurable greatness of his power toward us who believe”.<ol><li>Power to enact his sovereign promises in his people,</li><li>Elaborated upon in his next prayer (Eph 3:14-21).</li></ol></li></ol></li></ol><p><strong>Paul reviews God’s most dramatic displays of power (1:19b-23)</strong></p><ol><li>Paul turns to God’s powerful work in Christ, not creation.</li><li>The power that raised Christ from the dead,</li><li>The power that exalted Christ to God’s right hand,</li><li>The power that Christ exercises over everything for the church.</li></ol><h1><a id="_Toc248780108"></a>Week 7- A Prayer to be Strengthened with Power-from Ephesians 3:14-17a</h1><p><strong><sup>16</sup>that… he may grant you to be strengthened with power through his Spirit in your inner being…</strong></p><p><strong>Two Grounds for this prayer (3:14-15)</strong></p><ol><li>“For this reason,” recalls the sovereign purposes of God expounded in chapters 1 &amp; 2.<ol><li>Harkens back to “for this reason” in 3:1:<ol><li>His creation of the church described in 2:1-22,</li><li>Which is a dwelling place for God by the Spirit (2:22)</li></ol></li><li>Harkens further back to “for this reason” in 1:15:<ol><li>His sovereign purposes in salvation described in 1:3-14,</li><li>And connects this prayer to the prayer of 1:15-23,</li><li>Which ended with a petition to know the immeasurable greatness of his power (1:19),</li><li>Before trailing off into a demonstration of that power in the God-man Jesus Christ (1:20-23) and in us (2:1-10).</li></ol></li></ol></li><li>“I bow my knees before the Father” recalls the nature and character of God.<ol><li>God is called Father 4 times prior to this verse in Ephesians:<ol><li>Including 1:2 and 1:3-&gt;Blessed be the God and Father…</li><li>In the first prayer 1:17-&gt;that the Father of Glory may give…</li><li>We have access to him through Jesus by the Spirit in 2:18.</li></ol></li><li>Recalls the Lord Prayer-Mt 7:7:<ol><li>Where Jesus tells us to address him as Father.</li><li>Who is good and gives good gifts (Mt 6:31-33).</li></ol></li><li>The Father adopts us as children into his household (1:4, 2:19).</li><li>The idea of family flows directly from him in 3:15.</li></ol></li></ol><p><strong>Paul prays for us to be Strengthened by the Spirit for Christ to dwell (3:16-17a)</strong></p><ol><li>“According to the riches of his glory”-God’s plentiful supply of grace,<ol><li>Recalls the “riches of his glorious inheritance in the saints” (1:18),</li><li>But more specifically, “the riches of his grace” (1:7, 2:7):<ol><li>Redemption and plenty of forgiveness according to 1:7,</li><li>Lavishing of grace upon us according to 1:8,</li><li>Plentiful kindness towards us in coming ages (2:7).</li></ol></li><li>Paul preaches “the unsearchable riches of Christ” (3:8).</li><li>“My God will supply every need of yours according to his riches in glory in Christ Jesus” (Philp 4:19).</li><li>According to these riches, the powerful Spirit works!</li></ol></li><li>“Strengthened with power through his Spirit in your inner being”<ol><li>1<sup>st</sup> request is to be strengthened by his power inwardly.</li><li>The power is mediated by the Holy Spirit. <ol><li>He powerfully works within us (3:20) most especially through our weakness (2 Cor 12:9).</li><li>It’s always the Spirit’s power, never ours.</li></ol></li><li>This prayer strengthens the inner man, not the outer (2 Cor 4:16-18).<ol><li>As the outer man decays, the inner man is renewed day by day,</li><li>Preparing an eternal weight of glory beyond all comparison,</li><li>The things seen are transient, the things unseen eternal.</li></ol></li></ol></li><li>“So that Christ may dwell in your hearts through faith”.<ol><li>Note the Trinitarian prayer: May the <strong>Father</strong> strengthen you through the <strong>Spirit</strong> so that <strong>Christ</strong> may dwell.</li><li>Doesn’t Christ already dwell in our hearts? Yes, but…<ol><li>Dwell means to inhabit by dwelling for a length of time,</li><li>Over time the place takes on the character of the inhabitant,</li><li>Like our houses. They become more reflective of us over time.</li></ol></li><li>Recalls Eph 2:22-&gt;<ol><li>“In him you also are being built together into a dwelling place”.</li><li>Pray for the church corporately to become God’s dwelling place, not just us individuals.</li></ol></li></ol></li></ol><h1><a id="_Toc248780109"></a>Week 8- A Prayer to Grasp Christ’s Love and More from Ephesians 3:17b-21</h1><p><strong><sup>18</sup>that you may have strength to comprehend with all the saints what is the breadth and length and height and depth, <sup>19</sup>and to know the love of Christ…</strong></p><p><strong>The ground for the next request: “in love” (3:17b)</strong></p><ol><li>“Rooted and grounded in love”:<ol><li>Recalls Eph 1:4-5-&gt;chosen in love,<ol><li>“In love he predestined us for adoption to himself”.</li><li>The Father “chose us in him before the foundation of the world”</li></ol></li><li>Recalls Eph 2:4-5-&gt;saved in love,<ol><li>“Because of the great love with which he loved us”,</li><li>“Made us alive together with Christ-by grace you were saved”.</li></ol></li><li>Alternate translation-&gt; “fixed and founded in love”, -&gt;architectural.</li></ol></li></ol><p><strong>Paul prays for us to have strength to comprehend (or grasp) (3:18-19a)</strong></p><ol><li>Alternate translation:<ol><li>“So that you may be able to grasp”.</li><li>“Strength” in this phrase means “to be able”.</li><li>“Comprehend” more literally translates as “grasp”:<ol><li>“Comprehend” reduces this to a mental exercise.</li><li>“Grasp” can also refer to something physical.</li></ol></li></ol></li><li>“With all the saints”<ol><li>This requires others, specifically other saints to accomplish.</li><li>This entire prayer is primarily for the corporate gathering, the church.</li><li>All the pronouns are plural-&gt;especially each “you” and “your”.</li></ol></li><li>Comprehend or grasp what?<ol><li>Verse 19 says: “to know the love of Christ that surpasses knowledge”.<ol><li>Surpasses means “thrown beyond”, extraordinarily exceeding,</li><li>Beyond our understanding-&gt;repeated in verse 20,</li><li>Many translators assume verse 18b refers to this love also (NIV, CSB). But ESV, NASB, KJV don’t include “love” in 18b.</li></ol></li><li>But verse 18b uses architectural dimensions of something physical:<ol><li>“what is the breadth and length and height and depth”,</li><li>Recalls the architecture of the dwelling place in 2:19-22,</li><li>Which is something physical that can be grasped.</li></ol></li><li>So, perhaps,<ol><li>Verse 18b is primarily a request for us to corporately grasp the vastness of his dwelling place, his building project, the church.</li><li>With Verse 19 being a parallel request to know the surpassing, mind blowing love of God in that context.</li></ol></li></ol></li></ol><p><strong>The Goal-&gt;to be filled with the fullness of God (3:19b)</strong></p><ol><li>God has chosen to dwell with his saints, the church (Eph 2:22).</li><li>This prayer is for him to do so in all “fullness”.<ol><li>Recalls 1:22 which declares that the body, this building is the fullness.</li><li>And that Christ is the head of that body, even now.</li><li>And that Christ is the cornerstone of this building (Eph 2:20).</li></ol></li><li>To be perfectly revealed as “fulfilled” on that day.<ol><li>The forward look of this prayer-&gt;our holy and blameless state.</li><li>See Rev 21:2-3, 9 for a visual picture of this building on that day.</li></ol></li><li>Application: Pray that our church may grow: <ol><li>As a place where Christ makes himself at home and dwells,</li><li>With people who increasing grasp the majesty of his work,</li><li>And increasing appreciate the extraordinariness of his love,</li><li>So that we may experience the fullness of his dwelling in us.</li></ol></li></ol><p><strong>The Benediction (3:20-21)</strong></p><ol><li>God is able to do far beyond these requests (v20):<ol><li>Far more than all we ask or think (-&gt;v19),</li><li>According to the power of the Spirit at work within (-&gt;v16).</li></ol></li><li>May God be glorified in the Church and in Christ forever (v21).</li></ol><h1><a id="_Toc248780110"></a>Week 9- A Prayer for the Advancement of the Gospel- Romans 15:30-33</h1><p><strong><sup>30</sup>I urge you…to strive together with me in your prayers to God on my behalf. </strong></p><p><strong>A different kind of Pauline prayer</strong></p><ol><li>Previous prayers studied were of Paul praying for God’s people:<ol><li>To make them worthy of their calling (2 Thess 3:11),</li><li>To abound in love and be established blameless (1 Thess 3:12),</li><li>To know God’s will and walk in a manner worthy of him (Col 1:9-10),</li><li>To be discerning and approve what is excellent (Philip 1:9-10),</li><li>To have the eyes of the heart enlightened to know God (Eph 1:18),</li><li>To be strengthened in the inner man to grasp more of God (Eph 3:16).</li></ol></li><li>This one is an appeal for God’s people to pray for Paul’s ministry.</li></ol><p><strong>A prayer to be offered with earnestness, urgency and struggle (15:30)</strong></p><ol><li>“Urge” is a better translation than “appeal” because of what follows:<ol><li>It’s an “appeal” from the Lord Jesus Christ, too.<ol><li>Our Lord to whom we owe our salvation and everything.</li><li>This makes this “appeal” more of a command.</li></ol></li><li>It’s an “appeal” for “the love of the Spirit”,<ol><li>Not for our love of the Spirit but for the Spirit’s love of us,</li><li>Similar to the appeal in Philip 2:1-2.</li></ol></li><li>It’s an “appeal” to “strive together with” Paul,<ol><li>Which means to “contend alongside with”,</li><li>or “fight together with”.</li></ol></li><li>Therefore this “appeal” is more of an urgent exhortation to pray.</li></ol></li><li>Prayer as striving (or struggling) together.<ol><li>Prayer includes an element of struggle.<ol><li>To persist or work hard in prayer-&gt;discipline,</li><li>To struggle against evil within and without-&gt;fight.</li></ol></li><li>Recalls Paul’s metaphor of the armor of God in Eph 6:10-20.<ol><li>We do not wrestle against flesh and blood, but against evil.</li><li>Similar urging to pray at the end, in Eph 6:18-20.</li></ol></li></ol></li></ol><p><strong>A prayer for the success of gospel ministry (15:31)</strong></p><ol><li>To be delivered from evil perpetrated by unbelievers,<ol><li>Unbelievers frequently persecuted Paul.<ol><li>They stirred up persecution: Acts 13:45,50, 17:5,13, 19:9.</li><li>They wanted him dead: Acts 9:29, 14:19, 20:3.</li></ol></li><li>This prayer was answered but not as expected.<ol><li>Paul was delivered from the unbelievers in Jerusalem.</li><li>By the Romans -&gt;Acts 23:27, 26:17.</li></ol></li><li>Unbelievers often fight against gospel ministry.<ol><li>Center Church has experienced opposition.</li><li>Pray that God would deliver gospel ministry from evil.</li></ol></li></ol></li><li>That his service would be acceptable to those whom he is serving.<ol><li>Paul was delivering a gift to believers in Jerusalem (Rom 15:25-27),<ol><li>From the Gentile churches in Macedonia and Achaia,</li><li>To the poor among the saints in Jerusalem (also 2 Cor 8-9).</li></ol></li><li>With cultural enmity between Jew and Gentile, <ol><li>As described in Rom 11:11-14, Eph 2:11-17). </li><li>It’s possible the gift would not be received with gratitude.</li></ol></li><li>Pray the gift of the gospel will be acceptable to those who hear!</li></ol></li></ol><p><strong>A prayer for the advancement of gospel ministry (15:32)</strong></p><ol><li>Paul planned to visit the Romans and then go on to Spain (15:24, 28).</li><li>God answered this prayer but not as expected.<ol><li>Paul arrived in Rome via shipwreck as a prisoner-&gt;Acts 28:14-16.</li><li>We have no record of him ever making it to Spain.</li><li>But this letter and the rest of his letters eventually did and bore fruit!</li></ol></li><li>Pray that gospel ministry will spread regardless of the circumstances!</li></ol><p><strong>___________________________________________________________________________</strong></p><h1><a id="_Toc248780111"></a>For Further Reading:</h1><p>Carson, D.A., Praying with Paul, A Call to Spiritual Reformation, 2nd Edition, Grand Rapids, MI: Baker Academic, 2014.</p>
+        </div>
+        <div class="class-notes-end">
+          <a class="transcript-back" href="/classes">&larr; All classes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Center Church home">
+          <img class="brand-logo" src="/logo.png" alt="Center Church" />
+        </a>
+        <p>Center Church's goal is to help people remain fixed on Jesus in all areas of life. Wherever you are on your spiritual journey, you are welcome to join us.</p>
+      </div>
+      <div>
+        <h4>Learn More</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/beliefs">Beliefs</a></li>
+          <li><a href="/leadership">Leadership</a></li>
+          <li><a href="/connect">Get Connected</a></li>
+          <li><a href="/sermons">Sermons</a></li>
+          <li><a href="/classes">Classes</a></li>
+              <li><a href="/podcast">Fixed on Jesus Podcast</a></li>
+          <li><a href="/visit">Visit</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Helpful Information</h4>
+        <ul>
+          <li><a href="mailto:info@centergilbert.com">info@centergilbert.com</a></li>
+          <li><a href="https://goo.gl/maps/6uehhrAmFvuPCn38A">1280 N. Cooper Rd, Gilbert, AZ 85233</a></li>
+          <li><a href="https://centerchurchgilbert.churchcenter.com/home">Church Center App</a></li>
+          <li><a href="https://www.facebook.com/centergilbert">Facebook</a></li>
+          <li><a href="https://instagram.com/centergilbert_">Instagram</a></li>
+          <li><a href="https://podcasts.apple.com/us/podcast/center-church-gilbert-sermons/id1667134073">Apple Podcasts</a></li>
+          <li><a href="https://open.spotify.com/show/4bPRAwHcRw08NO9uQWWtty">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Center Church. All Rights Reserved.</span>
+      <span>Sundays · 10:00 AM · Gilbert, Arizona</span>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=9"></script>
+</body>
+</html>
