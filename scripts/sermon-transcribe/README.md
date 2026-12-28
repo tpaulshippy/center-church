@@ -1,8 +1,10 @@
 # Sermon auto-transcribe (this Mac)
 
 Hourly watcher + resilient backlog driver for Sunday-sermon transcripts.
-Free local flow: RSS feed → `ffmpeg` → `whisper-cli` (`transcribe-local.sh`) →
-`add-transcript.sh` → commit + push (deploys via the GitHub Action).
+Free local flow: RSS feed → `ffmpeg` → Vein engine (`transcribe-vein.sh`,
+default since 2026-12-27; set `TRANSCRIBE_SCRIPT=./scripts/transcripts/transcribe-local.sh`
+for the whisper.cpp fallback) → `add-transcript.sh` → commit + push
+(deploys via the GitHub Action).
 
 ## Files
 

@@ -1,9 +1,8 @@
 # Sermon + podcast transcripts
 
 > **Rule: never use AssemblyAI unless explicitly asked.** AssemblyAI
-> usage is limited — default to the free local whisper flow below
-> (run on the other machine if needed). AssemblyAI is opt-in per
-> request only.
+> usage is limited — default to the free local flow below (Vein engine;
+> whisper.cpp fallback). AssemblyAI is opt-in per request only.
 
 Everything for turning a sermon recording or podcast episode into a
 read-along transcript page lives here. `add-transcript.sh` handles both
@@ -15,34 +14,44 @@ its episode has a transcript (see Manifest below).
 
 ## The free local flow (default)
 
-No API keys, no cost. Needs `whisper-cli` (`brew install whisper-cpp`).
+No API keys, no cost. Default engine: the **Vein standalone engine**
+(Cohere Transcribe 2, Neural Engine + GPU) via `transcribe-vein.sh` —
+~12 s per 33-min file on this M1 Pro vs ~115 s for whisper.cpp (both
+measured 2026-12-27, ~3% word divergence), with consistent sentence
+punctuation (whisper intermittently collapses to unpunctuated
+lowercase). It reuses the model and Neural Engine tuning from the
+installed Vein app, so the app must have been opened once; the engine
+binary itself is built from a clone (`~/Dev/vein-fork`, see the
+script header). `transcribe-local.sh` (whisper.cpp, needs
+`brew install whisper-cpp`) remains the fallback — outputs are
+identical in-file-format, so swapping engines is a one-line change
+(`run-sermons.py` picks via `TRANSCRIBE_SCRIPT`).
 
 ```bash
-./scripts/transcripts/transcribe-local.sh "https://.../sermon.mp3" sermon
-# -> sermon.txt + sermon.words.json (model cached in ~/.cache/center-church-whisper)
+./scripts/transcripts/transcribe-vein.sh "https://.../sermon.mp3" sermon
+# -> sermon.txt + sermon.words.json (+ sermon.vein.json raw engine JSON)
 
 ./scripts/transcripts/add-transcript.sh --transcript-file sermon.txt \
     --transcript-words sermon.words.json --pause-gap 1.4 \
     --title "Acts 21:1-14" --slug transcript-acts-21-1-14 --pubdate 2026-11-15
 ```
 
-**Concurrency: one `whisper-cli` at a time on this machine.** M1 Pro,
-8 cores / 16GB; each large-v3-turbo run is ~2GB RSS, so parallel runs
-mostly oversubscribe threads/memory (and serialize on the GPU anyway)
-rather than finishing sooner, with added OOM/flake risk.
-`transcribe-local.sh` enforces this with a machine-wide lock
-(`/tmp/center-church-whisper.lock`, wait-and-reclaim-stale; disable
-with `WHISPER_LOCK=""`). Direct `whisper-cli` calls that bypass the
-script (e.g. one-off lane scripts) must take the same lock or simply
-not overlap script runs. (2026-12-20's unpunctuated transcript was
-*not* caused by concurrency — the same clip reproduced/fixed under
-load with only `--prompt` changed — but serializing removes that
-confounding variable.)
+**Concurrency: one transcription engine run at a time on this
+machine.** M1 Pro, 8 cores / 16GB; parallel runs mostly oversubscribe
+threads/memory/GPU/Neural Engine rather than finishing sooner, with
+added OOM/flake risk. Both transcribe scripts share one machine-wide
+lock (`/tmp/center-church-whisper.lock`, wait-and-reclaim-stale;
+disable per-engine with `WHISPER_LOCK=""` / `VEIN_LOCK=""`). Direct
+engine calls that bypass the scripts must take the same lock or
+simply not overlap script runs. (2026-12-20's unpunctuated transcript
+was *not* caused by concurrency — the same clip reproduced/fixed
+under load with only `--prompt` changed — but serializing removes
+that confounding variable.)
 
 Podcast episode (same local flow — output defaults to `public/podcast/`):
 
 ```bash
-./scripts/transcripts/transcribe-local.sh "https://.../episode.mp3" episode
+./scripts/transcripts/transcribe-vein.sh "https://.../episode.mp3" episode
 # -> episode.txt + episode.words.json
 
 ./scripts/transcripts/add-transcript.sh --kind podcast --transcript-file episode.txt \
@@ -52,9 +61,12 @@ Podcast episode (same local flow — output defaults to `public/podcast/`):
 # -> public/podcast/transcript-foj-12.html (review, then commit/push)
 ```
 
-Use `--pause-gap 1.4` for whisper timings (they run wider than
-AssemblyAI's; its default is 1.2). First run downloads a ~1.6GB model;
-a 40-minute sermon transcribes in ~2.5 minutes on Apple Silicon.
+Use `--pause-gap 1.4` for local timings (whisper's run wider than
+AssemblyAI's; its default is 1.2 — Vein timings are tighter, 1.4
+still works well). First Vein run pays ~1 min of engine warm-up
+after the app's one-time ~3.7GB model download; a 40-minute sermon
+then transcribes in ~15 s. Whisper's first run downloads a ~1.6GB
+model and takes ~2.5 minutes per sermon.
 
 ## The paid flow (AssemblyAI — only when explicitly requested)
 
@@ -74,7 +86,8 @@ useful flags: `--transcript-id` (reuse a completed transcript),
 | File | What it does |
 |---|---|
 | `add-transcript.sh` | The pipeline: transcript in, HTML page out. Auto-commits the page, this folder's manifest entry, and pushes to main (unless `--no-push`). |
-| `transcribe-local.sh` | Audio URL/file in, `sermon.txt + sermon.words.json` out (model download, `whisper-cli --split-on-word`, word timings). |
+| `transcribe-vein.sh` | **Default engine.** Audio URL/file in, `sermon.txt + sermon.words.json` out (Vein standalone engine `--timing`, word timings; reuses the Vein app's model + tuning). |
+| `transcribe-local.sh` | Fallback engine. Audio URL/file in, `sermon.txt + sermon.words.json` out (model download, `whisper-cli --split-on-word`, word timings). |
 | `whisper-words.py` | Converts whisper.cpp `--output-json-full` output to the `--transcript-words` format (`[{t, start, end}]` seconds). Stdlib only. |
 
 ## What a run produces and touches

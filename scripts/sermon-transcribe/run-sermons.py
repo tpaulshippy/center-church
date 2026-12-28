@@ -7,6 +7,12 @@ TODO = json.load(open("/Users/paulshippy/.cache/sermon-transcribe/sermon-todo.js
 LOG = "/Users/paulshippy/.cache/sermon-transcribe/sermon-progress.log"
 # Working-file prefix (overridable so concurrent lanes don't share files).
 OUT = os.environ.get("OUT_PREFIX", "/tmp/sermon-tmp")
+# Transcription engine: Vein (transcribe-vein.sh) by default since
+# 2026-12-27 — ~10x faster than whisper.cpp on this Mac with equally
+# good text and no unpunctuated-collapse failures. Set
+# TRANSCRIBE_SCRIPT=./scripts/transcripts/transcribe-local.sh to fall
+# back to whisper.cpp.
+TRANSCRIBE_SCRIPT = os.environ.get("TRANSCRIBE_SCRIPT", "./scripts/transcripts/transcribe-vein.sh")
 
 def log(msg):
     print(msg, flush=True)
@@ -102,8 +108,9 @@ def punct_reason(text, nwords):
     Matthew 1:18–25: 0 enders in 5,402 words); the renderer needs
     sentence boundaries or the sermon becomes one giant paragraph.
     Real speech ends a sentence every ~15–25 words, so 1 per 60 words
-    is a generous floor. transcribe-local.sh now passes a
-    "fully punctuated" prompt by default — this gate is the backstop."""
+    is a generous floor. transcribe-local.sh passes a "fully
+    punctuated" prompt and the default Vein engine does not have this
+    failure mode — this gate is the backstop either way."""
     punct = sum(text.count(c) for c in ".!?")
     if punct < max(10, nwords // 60):
         return f"unpunctuated ({punct} sentence-enders in {nwords} words)"
@@ -140,15 +147,19 @@ def _run(start, maxn):
         for f in [OUT + ".mp3", "/tmp/sermon-src.bin", OUT + ".wav"]:
             run(["rm", "-f", f])
         # Hour-long uploads OOM large-v3-turbo on this machine: use medium.
-        # (Also: several are .m4a, which whisper-cli can't decode at all —
-        # everything is ffmpeg-normalized to wav below regardless.)
-        tenv = {"THREADS": os.environ.get("THREADS", "8"),
-                "PROMPT": f"This is a Sunday sermon on {item['title']}. Sentences are fully punctuated."}
-        if dur_secs(item.get("duration")) > 50 * 60:
-            tenv["MODEL_NAME"] = "ggml-medium.bin"
-            log(f"[{n}] long episode ({item.get('duration')}), using medium model")
-        # whisper-cli segfaults on m4a/mp4 uploads: normalize everything to
-        # 16kHz mono wav (whisper's native input) before transcribing.
+        # (Whisper only — the Vein engine has no such fallback, and needs
+        # none: measured fine on hour-long files.)
+        tenv = {}
+        if TRANSCRIBE_SCRIPT.endswith("transcribe-local.sh"):
+            tenv = {"THREADS": os.environ.get("THREADS", "8"),
+                    "PROMPT": f"This is a Sunday sermon on {item['title']}. Sentences are fully punctuated."}
+            if dur_secs(item.get("duration")) > 50 * 60:
+                tenv["MODEL_NAME"] = "ggml-medium.bin"
+                log(f"[{n}] long episode ({item.get('duration')}), using medium model")
+        # Normalize everything to 16kHz mono wav before transcribing:
+        # whisper-cli segfaults on m4a/mp4 uploads (Vein reads them
+        # directly, but the uniform wav also feeds the silence check
+        # below and keeps the whisper fallback drop-in).
         dl = run(["curl", "-sSL", "--max-time", "300", "-o", "/tmp/sermon-src.bin", item["audio"]])
         cv = run(["ffmpeg", "-y", "-v", "error", "-i", "/tmp/sermon-src.bin",
                   "-ac", "1", "-ar", "16000", OUT + ".wav"])
@@ -171,11 +182,11 @@ def _run(start, maxn):
             log(f"[{n}] SILENT AUDIO, skipping (will retry on a later run)")
             skipped.append((item["title"], "silent audio"))
             continue
-        t = run(["./scripts/transcripts/transcribe-local.sh", OUT + ".wav", OUT], tenv)
+        t = run([TRANSCRIBE_SCRIPT, OUT + ".wav", OUT], tenv)
         if t.returncode != 0:
             log(f"[{n}] transcribe rc={t.returncode}, 120s cooldown + one retry")
             time.sleep(120)
-            t = run(["./scripts/transcripts/transcribe-local.sh", OUT + ".wav", OUT], tenv)
+            t = run([TRANSCRIBE_SCRIPT, OUT + ".wav", OUT], tenv)
         if t.returncode != 0:
             log(f"[{n}] TRANSCRIBE FAILED: {(t.stdout + t.stderr)[-2000:]}")
             skipped.append((item["title"], "transcribe failed"))
