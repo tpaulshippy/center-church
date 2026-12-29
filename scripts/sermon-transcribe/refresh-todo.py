@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import urllib.request
+import uuid
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
@@ -23,7 +24,19 @@ def clean(s):
 
 
 def main():
-    req = urllib.request.Request(FEED, headers={"User-Agent": "curl/8.0"})
+    # The feed sits behind Fastly with s-maxage≈1 week: a plain fetch can
+    # return a pre-publish snapshot at this POP for days (Matthew 1:18–25
+    # hid for 7h on 2026-12-20; Philippians 1:8–11 missed every watcher
+    # tick on 2026-12-27). Fastly's cache key ignores the query string
+    # but the response Varies on Authorization, so a dummy bearer token
+    # with a fresh nonce per fetch forces a miss to origin, which
+    # ignores it on the public RSS. Same trick as src/feed.js getFeed.
+    # The token is not a credential.
+    headers = {
+        "User-Agent": "curl/8.0",
+        "Authorization": "Bearer centerchurch-feed-cache-" + uuid.uuid4().hex,
+    }
+    req = urllib.request.Request(FEED, headers=headers)
     with urllib.request.urlopen(req, timeout=60) as r:
         root = ET.parse(r).getroot()
     items = []
