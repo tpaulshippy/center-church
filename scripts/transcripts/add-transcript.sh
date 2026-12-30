@@ -20,7 +20,7 @@
 #   ./scripts/transcripts/add-transcript.sh --transcript-file /tmp/sermon.txt   # skip AssemblyAI, use local text
 #   ./scripts/transcripts/add-transcript.sh --transcript-file /tmp/sermon.txt --transcript-words /tmp/words.json  # local text + word timings
 #
-# Local flow (free, no API key; Vein engine default, whisper.cpp fallback):
+# Local flow (free, no API key; Vein app default, whisper.cpp fallback):
 #   ./scripts/transcripts/transcribe-vein.sh "https://.../sermon.mp3" sermon
 #   (transcribe-local.sh is the whisper.cpp fallback; same outputs)
 #   ./scripts/transcripts/add-transcript.sh --transcript-file sermon.txt \

@@ -7,9 +7,9 @@ TODO = json.load(open("/Users/paulshippy/.cache/sermon-transcribe/sermon-todo.js
 LOG = "/Users/paulshippy/.cache/sermon-transcribe/sermon-progress.log"
 # Working-file prefix (overridable so concurrent lanes don't share files).
 OUT = os.environ.get("OUT_PREFIX", "/tmp/sermon-tmp")
-# Transcription engine: Vein (transcribe-vein.sh) by default since
-# 2026-12-27 — ~10x faster than whisper.cpp on this Mac with equally
-# good text and no unpunctuated-collapse failures. Set
+# Transcriber: the Vein app (driven by transcribe-vein.sh) by default
+# since 2026-12-27 — ~10x faster than whisper.cpp on this Mac with
+# equally good text and no unpunctuated-collapse failures. Set
 # TRANSCRIBE_SCRIPT=./scripts/transcripts/transcribe-local.sh to fall
 # back to whisper.cpp.
 TRANSCRIBE_SCRIPT = os.environ.get("TRANSCRIBE_SCRIPT", "./scripts/transcripts/transcribe-vein.sh")
@@ -109,7 +109,7 @@ def punct_reason(text, nwords):
     sentence boundaries or the sermon becomes one giant paragraph.
     Real speech ends a sentence every ~15–25 words, so 1 per 60 words
     is a generous floor. transcribe-local.sh passes a "fully
-    punctuated" prompt and the default Vein engine does not have this
+    punctuated" prompt and the default Vein app does not have this
     failure mode — this gate is the backstop either way."""
     punct = sum(text.count(c) for c in ".!?")
     if punct < max(10, nwords // 60):
@@ -147,7 +147,7 @@ def _run(start, maxn):
         for f in [OUT + ".mp3", "/tmp/sermon-src.bin", OUT + ".wav"]:
             run(["rm", "-f", f])
         # Hour-long uploads OOM large-v3-turbo on this machine: use medium.
-        # (Whisper only — the Vein engine has no such fallback, and needs
+        # (Whisper only — the Vein app has no such fallback, and needs
         # none: measured fine on hour-long files.)
         tenv = {}
         if TRANSCRIBE_SCRIPT.endswith("transcribe-local.sh"):
@@ -156,6 +156,10 @@ def _run(start, maxn):
             if dur_secs(item.get("duration")) > 50 * 60:
                 tenv["MODEL_NAME"] = "ggml-medium.bin"
                 log(f"[{n}] long episode ({item.get('duration')}), using medium model")
+        elif TRANSCRIBE_SCRIPT.endswith("transcribe-vein.sh"):
+            # Name the recording in the Vein library after the episode,
+            # not after the generic OUT basename (sermon-new/-tmp).
+            tenv = {"VEIN_TITLE": item["title"]}
         # Normalize everything to 16kHz mono wav before transcribing:
         # whisper-cli segfaults on m4a/mp4 uploads (Vein reads them
         # directly, but the uniform wav also feeds the silence check
