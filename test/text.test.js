@@ -94,3 +94,14 @@ describe("linkifyHtml", () => {
     );
   });
 });
+
+describe("feed anchors survive cleanRichText + linkifyHtml", () => {
+  it("preserves publisher links (label + href) through the round trip", () => {
+    const html = '<p>Notes: <a href="https://example.com/n">read them</a> now.</p>';
+    const out = linkifyHtml(cleanRichText(html));
+    assert.equal(
+      out,
+      'Notes: <a href="https://example.com/n" target="_blank" rel="noopener">read them</a> now.'
+    );
+  });
+});

@@ -14,7 +14,19 @@ export function cleanText(s) {
 // structure. Render with `white-space: pre-line` to honor the newlines.
 export function cleanRichText(s) {
   const noCdata = String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
-  const withBreaks = noCdata
+  // Preserve feed anchors as markdown-style links so linkifyHtml can restore
+  // them (with the publisher's label intact) instead of flattening to text.
+  const withLinks = noCdata.replace(
+    /<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi,
+    (_m, url, label) => {
+      const text = String(label)
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      return text ? `[${text}](${url})` : url;
+    }
+  );
+  const withBreaks = withLinks
     .replace(/<(br|hr)\s*\/?>/gi, "\n")
     .replace(/<li[^>]*>/gi, "\n• ")
     .replace(/\n?<(p|div|h[1-6]|blockquote|li|ul|ol|tr)[^>]*>/gi, "\n")
